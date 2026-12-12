@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\RoomDetailsController;
 use App\Http\Controllers\Api\V1\SearchController;
 use App\Http\Controllers\Api\V1\ReservationController;
+use App\Http\Controllers\Api\V1\ReservationAdminController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\CustomerExperienceController;
@@ -38,6 +39,7 @@ Route::prefix('v1')->group(function (): void {
     Route::get('/hotels/{slug}/reviews', [CustomerExperienceController::class, 'hotelReviews']);
     Route::get('/search/suggestions', [SearchController::class, 'suggestions'])->middleware('throttle:auth');
     Route::post('/search/hotels', [SearchController::class, 'hotels'])->middleware('throttle:auth');
+    Route::post('/availability/search', [SearchController::class, 'hotels'])->middleware('throttle:auth');
     Route::get('/room-categories', [RoomController::class, 'categories']);
     Route::get('/room-types', [RoomController::class, 'index']);
     Route::get('/room-types/{id}', [RoomController::class, 'show']);
@@ -75,6 +77,10 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/organizations', [AdminController::class, 'organizations'])->middleware('admin.permission:organizations.view');
         Route::get('/hotels', [AdminController::class, 'hotels'])->middleware('admin.permission:hotels.view');
         Route::get('/audit-logs', [AdminController::class, 'auditLogs'])->middleware('admin.permission:audit_logs.view');
+        Route::get('/reservations', [ReservationAdminController::class, 'index'])->middleware('admin.permission:reservations.view');
+        Route::get('/reservations/{id}', [ReservationAdminController::class, 'show'])->middleware('admin.permission:reservations.view');
+        Route::post('/reservations/{id}/confirm', [ReservationAdminController::class, 'confirm'])->middleware('admin.permission:reservations.update');
+        Route::post('/reservations/{id}/reject', [ReservationAdminController::class, 'reject'])->middleware('admin.permission:reservations.update');
         Route::get('/invitations', [AdminController::class, 'invitations'])->middleware('admin.permission:users.invite');
         Route::post('/invitations', [AdminController::class, 'createInvitation'])->middleware('admin.permission:users.invite');
         Route::post('/invitations/{id}/revoke', [AdminController::class, 'revokeInvitation'])->middleware('admin.permission:users.invite');

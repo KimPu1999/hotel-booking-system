@@ -1,0 +1,14 @@
+{
+  "verified_at": "2026-12-12",
+  "customer_dev_url": "http://localhost:3000",
+  "admin_dev_url": "http://localhost:5173",
+  "availability_search_http": 200,
+  "availability_test_result_count": 0,
+  "admin_reservations_unauthenticated_http": 401,
+  "customer_typecheck_build_tests": "pass",
+  "admin_typecheck_lint_build_tests": "pass",
+  "postgres_migrations": "2026_01_01 through 2026_01_23 ran",
+  "redis": "blocked",
+  "browser": "not_run",
+  "release_decision": "no-go"
+}
