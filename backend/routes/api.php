@@ -38,6 +38,7 @@ Route::prefix('v1')->group(function (): void {
     Route::get('/property-types', [DiscoveryController::class, 'propertyTypes']);
     Route::get('/amenities', [DiscoveryController::class, 'amenities']);
     Route::get('/offers', [DiscoveryController::class, 'offers']);
+    Route::get('/offers/{slug}', [DiscoveryController::class, 'offer']);
     Route::get('/promotions', [MarketingController::class, 'promotions']);
     Route::post('/checkout/coupons/validate', [MarketingController::class, 'validateCoupon']);
     Route::get('/hotels/{slug}/reviews', [CustomerExperienceController::class, 'hotelReviews']);

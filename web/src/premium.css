@@ -391,6 +391,14 @@ footer {
 .listing-controls { display: grid; grid-template-columns: 2fr repeat(3, 1fr) auto; gap: .65rem; align-items: end; padding: 1rem; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); }
 .listing-controls input, .listing-controls select { min-width: 0; }
 .listing-summary { color: var(--muted); font-size: .9rem; }
+.marketing-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.offer-card, .loyalty-card { display:grid; gap:.7rem; padding:1.25rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.offer-card h2, .loyalty-card h2 { margin:0; }
+.offer-card small { color:var(--muted); }
+.offer-card .button { justify-self:start; }
+.loyalty-card { max-width:34rem; margin:1.5rem 0; background:linear-gradient(135deg,var(--surface),rgba(190,156,80,.13)); }
+.loyalty-card strong { font-size:2rem; color:var(--accent); }
+@media (max-width: 800px) { .marketing-grid { grid-template-columns:1fr; } }
 .pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; }
 .pagination button { border: 1px solid var(--line); background: var(--surface); padding: .55rem .8rem; border-radius: 8px; }
 .pagination button:disabled { opacity: .45; cursor: not-allowed; }

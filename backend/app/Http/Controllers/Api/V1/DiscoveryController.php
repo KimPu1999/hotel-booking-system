@@ -141,4 +141,15 @@ class DiscoveryController extends Controller
     {
         return $this->response('Offers loaded', DB::table('offers')->where('publication_status', 'published')->where(function ($query): void { $query->whereNull('starts_at')->orWhere('starts_at', '<=', now()); })->where(function ($query): void { $query->whereNull('ends_at')->orWhere('ends_at', '>=', now()); })->orderBy('sort_order')->paginate(12));
     }
+    public function offer(string $slug): JsonResponse
+    {
+        $offer = DB::table('offers as f')->leftJoin('hotels as h', 'h.id', '=', 'f.hotel_id')
+            ->where('f.slug', $slug)->where('f.publication_status', 'published')
+            ->where(function ($query): void { $query->whereNull('f.starts_at')->orWhere('f.starts_at', '<=', now()); })
+            ->where(function ($query): void { $query->whereNull('f.ends_at')->orWhere('f.ends_at', '>=', now()); })
+            ->where(function ($query): void { $query->whereNull('h.id')->orWhere(function ($hotel): void { $hotel->where('h.publication_status', 'published')->where('h.approval_status', 'approved')->where('h.booking_status', 'open')->where('h.operational_status', 'active')->whereNull('h.deleted_at'); }); })
+            ->first(['f.id', 'f.slug', 'f.title', 'f.short_description', 'f.description', 'f.starts_at', 'f.ends_at', 'f.hotel_id', 'h.name as hotel_name', 'h.slug as hotel_slug']);
+        abort_if(! $offer, 404, 'Offer not found.');
+        return $this->response('Offer loaded', ['offer' => $offer]);
+    }
 }
