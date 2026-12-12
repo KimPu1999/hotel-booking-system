@@ -1,0 +1,14 @@
+{
+  "verified_at":"2026-12-12",
+  "root_cause":"RBAC_TABLES_EMPTY_AND_SEEDER_UUID_BUG",
+  "roles":41,
+  "permissions":351,
+  "role_permissions":1197,
+  "platform_role_assignments":2,
+  "rbac_seeder":"PASS",
+  "bootstrap_route":"IMPLEMENTED",
+  "admin_typecheck_lint_test_build":"PASS",
+  "browser_sidebar":"UNVERIFIED",
+  "redis":"BLOCKED_CONNECTION_REFUSED",
+  "destructive_commands":[]
+}

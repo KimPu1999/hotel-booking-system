@@ -21,6 +21,17 @@ class AdminController extends Controller
         return $this->ok('Effective permissions loaded', ['permissions' => Access::permissions($request->user())]);
     }
 
+    public function bootstrap(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $organizations = Access::organizations($user);
+        $hotels = Access::hotels($user);
+        $workspaces = [['id' => 'platform', 'type' => 'platform', 'name' => 'LUXORA Platform']];
+        foreach ($organizations as $organization) $workspaces[] = ['id' => $organization->id, 'type' => 'organization', 'name' => $organization->name];
+        foreach ($hotels as $hotel) $workspaces[] = ['id' => $hotel->id, 'type' => 'hotel', 'name' => $hotel->name, 'organization_id' => $hotel->organization_id];
+        return $this->ok('Administrator bootstrap loaded', ['user' => $user->only(['id', 'name', 'email', 'platform_role', 'status']), 'authentication_stage' => $user->mfa_enabled_at ? 'authenticated' : 'mfa_enrollment_required', 'mfa_enabled' => (bool) $user->mfa_enabled_at, 'permissions' => Access::permissions($user), 'workspaces' => $workspaces, 'organizations' => $organizations, 'hotels' => $hotels]);
+    }
+
     public function dashboard(Request $request): JsonResponse
     {
         $user = $request->user();

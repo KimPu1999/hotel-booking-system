@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class AdminFoundationSeeder extends Seeder
 {
@@ -16,16 +17,27 @@ class AdminFoundationSeeder extends Seeder
 
         $engagementRoles = ['Marketing Director', 'Marketing Manager', 'Campaign Manager', 'CRM Manager', 'CRM Specialist', 'Content Manager', 'Social Media Manager', 'Loyalty Manager', 'Reputation Manager', 'Customer Support Manager', 'Support Supervisor', 'Support Agent', 'Customer Success Manager', 'Marketing Analyst'];
         foreach ($engagementRoles as $name) $roles[] = ['name' => $name, 'scope' => 'organization'];
-        foreach ($roles as $role) DB::table('roles')->updateOrInsert(['name' => $role['name']], $role + ['created_at' => now(), 'updated_at' => now()]);
+        foreach ($roles as $role) {
+            $existing = DB::table('roles')->where('name', $role['name'])->first();
+            if ($existing) DB::table('roles')->where('id', $existing->id)->update(['scope' => $role['scope'], 'updated_at' => now()]);
+            else DB::table('roles')->insert($role + ['id' => (string) Str::uuid(), 'created_at' => now(), 'updated_at' => now()]);
+        }
         $engagementPermissions = ['marketing.dashboard.view', 'marketing.analytics.view', 'marketing.customers.view', 'marketing.customers.update', 'marketing.customers.export', 'marketing.segments.view', 'marketing.segments.manage', 'marketing.campaigns.view', 'marketing.campaigns.create', 'marketing.campaigns.update', 'marketing.campaigns.approve', 'marketing.campaigns.launch', 'marketing.campaigns.pause', 'marketing.promotions.manage', 'marketing.promotions.approve', 'marketing.coupons.manage', 'marketing.loyalty.view', 'marketing.loyalty.manage', 'marketing.loyalty.adjust', 'marketing.loyalty.approve_adjustment', 'marketing.email.manage', 'marketing.sms.manage', 'marketing.push.manage', 'marketing.social.manage', 'marketing.content.manage', 'marketing.content.publish', 'marketing.reviews.view', 'marketing.reviews.reply', 'marketing.reviews.moderate', 'marketing.reports.view', 'marketing.reports.export', 'marketing.audit.view', 'support.dashboard.view', 'support.tickets.view', 'support.tickets.create', 'support.tickets.assign', 'support.tickets.reply', 'support.tickets.resolve', 'support.tickets.close', 'support.tickets.escalate', 'support.chat.manage', 'support.agents.manage', 'support.sla.manage', 'support.knowledge_base.manage', 'support.knowledge_base.publish'];
         $accessPermissions = ['access.dashboard.view', 'access.analytics.view', 'access.administrators.view', 'access.administrators.manage', 'access.administrators.suspend', 'access.roles.view', 'access.roles.create', 'access.roles.update', 'access.roles.assign', 'access.roles.archive', 'access.permissions.view', 'access.permissions.manage', 'access.permission_matrix.view', 'access.simulator.evaluate', 'access.memberships.view', 'access.memberships.manage', 'access.policies.view', 'access.policies.manage', 'access.requests.view', 'access.requests.create', 'access.approvals.view', 'access.approvals.decide', 'access.reviews.view', 'access.reviews.decide', 'access.mfa.view', 'access.mfa.reset', 'access.sessions.view', 'access.sessions.revoke', 'access.api_tokens.view', 'access.api_tokens.manage', 'access.security_events.view', 'access.security_alerts.manage', 'access.audit.view', 'access.reports.view', 'access.reports.export'];
         $systemPermissions = ['system.overview.view', 'system.settings.view', 'system.settings.update', 'system.settings.approve', 'system.integrations.view', 'system.integrations.configure', 'system.integrations.test', 'system.database.monitor', 'system.redis.monitor', 'system.cache.invalidate', 'system.queues.view', 'system.queues.retry', 'system.logs.view', 'system.logs.export', 'system.security.view', 'system.incidents.manage', 'system.backups.view', 'system.recovery.review', 'system.domains.manage', 'system.ssl.view', 'system.feature_flags.manage', 'system.feature_flags.approve', 'system.maintenance.manage', 'system.deployments.view', 'system.readiness.view', 'system.reports.view'];
-        foreach (array_unique(array_merge($permissions, $engagementPermissions, $accessPermissions, $systemPermissions)) as $permission) DB::table('permissions')->updateOrInsert(['name' => $permission], ['name' => $permission, 'scope' => explode('.', $permission)[0], 'created_at' => now(), 'updated_at' => now()]);
+        foreach (array_unique(array_merge($permissions, $engagementPermissions, $accessPermissions, $systemPermissions)) as $permission) {
+            $existing = DB::table('permissions')->where('name', $permission)->first();
+            if ($existing) DB::table('permissions')->where('id', $existing->id)->update(['scope' => explode('.', $permission)[0], 'updated_at' => now()]);
+            else DB::table('permissions')->insert(['id' => (string) Str::uuid(), 'name' => $permission, 'scope' => explode('.', $permission)[0], 'created_at' => now(), 'updated_at' => now()]);
+        }
 
         $superAdmin = DB::table('roles')->where('name', 'Platform Super Admin')->first();
         if ($superAdmin) {
             $permissionIds = DB::table('permissions')->pluck('id');
             foreach ($permissionIds as $permissionId) DB::table('role_permissions')->updateOrInsert(['role_id' => $superAdmin->id, 'permission_id' => $permissionId]);
+            DB::table('users')->whereIn('platform_role', ['super_admin', 'platform_admin'])->pluck('id')->each(function (string $userId) use ($superAdmin): void {
+                DB::table('platform_role_assignments')->insertOrIgnore(['user_id' => $userId, 'role_id' => $superAdmin->id]);
+            });
         }
 
         $ownerPermissionMap = [
