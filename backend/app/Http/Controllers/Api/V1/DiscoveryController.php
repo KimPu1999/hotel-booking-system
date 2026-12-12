@@ -82,6 +82,29 @@ class DiscoveryController extends Controller
         return $this->response('Hotel loaded', ['hotel' => $hotel]);
     }
 
+    public function hotelDetails(string $slug): JsonResponse
+    {
+        $hotel = $this->visibleHotels()->select(['h.id', 'h.slug', 'h.name', 'h.short_description', 'h.description', 'h.address', 'h.city', 'h.country_code', 'h.star_classification', 'h.cover_image_id', 'h.latitude', 'h.longitude', 'h.timezone', 'h.currency'])->where('h.slug', $slug)->first();
+        abort_if(! $hotel, 404, 'Hotel not found.');
+        $categories = DB::table('hotel_category_assignments as hca')->join('hotel_categories as c', 'c.id', '=', 'hca.category_id')->where('hca.hotel_id', $hotel->id)->where('c.is_active', true)->whereNull('c.deleted_at')->orderBy('c.sort_order')->get(['c.id', 'c.name', 'c.slug']);
+        $amenities = DB::table('hotel_amenities as ha')->join('amenities as a', 'a.id', '=', 'ha.amenity_id')->where('ha.hotel_id', $hotel->id)->where('a.is_active', true)->orderBy('a.sort_order')->get(['a.id', 'a.name', 'a.slug', 'a.category']);
+        $policies = Schema::hasTable('hotel_policies') ? DB::table('hotel_policies')->where('hotel_id', $hotel->id)->where('publication_status', 'published')->where(function ($query): void { $query->whereNull('effective_from')->orWhereDate('effective_from', '<=', now()); })->where(function ($query): void { $query->whereNull('effective_until')->orWhereDate('effective_until', '>=', now()); })->orderBy('policy_type')->get(['policy_type', 'title', 'description']) : collect();
+        $rooms = $this->publishedRooms($hotel->id);
+        return $this->response('Hotel details loaded', ['hotel' => $hotel, 'categories' => $categories, 'amenities' => $amenities, 'policies' => $policies, 'rooms' => $rooms], ['rooms_are_advisory' => true]);
+    }
+
+    public function hotelRooms(string $slug): JsonResponse
+    {
+        $hotel = $this->visibleHotels()->where('h.slug', $slug)->first(['h.id']);
+        abort_if(! $hotel, 404, 'Hotel not found.');
+        return $this->response('Hotel rooms loaded', $this->publishedRooms($hotel->id));
+    }
+
+    private function publishedRooms(string $hotelId): mixed
+    {
+        return DB::table('room_types as rt')->leftJoin('room_categories as rc', 'rc.id', '=', 'rt.room_category_id')->where('rt.hotel_id', $hotelId)->where('rt.publication_status', 'published')->where('rt.operational_status', 'active')->whereNull('rt.deleted_at')->orderBy('rt.sort_order')->orderBy('rt.name')->get(['rt.id', 'rt.slug', 'rt.code', 'rt.name', 'rt.short_description', 'rt.description', 'rt.room_size', 'rt.room_size_unit', 'rt.maximum_adults', 'rt.maximum_children', 'rt.maximum_guests', 'rt.base_price_minor', 'rt.currency', 'rt.cover_image_id', 'rt.view_type', 'rt.smoking_policy', 'rt.extra_bed_allowed', 'rc.name as category_name']);
+    }
+
     public function categories(): JsonResponse
     {
         $categories = DB::table('hotel_categories as c')->select(['c.id', 'c.name', 'c.slug', 'c.icon_key', 'c.sort_order'])

@@ -29,6 +29,8 @@ Route::prefix('v1')->group(function (): void {
     Route::get('/version', fn () => response()->json(['success' => true, 'message' => 'Version', 'data' => ['version' => '0.1.0', 'phase' => 1], 'meta' => []]));
     Route::get('/home', [DiscoveryController::class, 'home']);
     Route::get('/hotels', [DiscoveryController::class, 'hotels']);
+    Route::get('/hotels/{slug}/details', [DiscoveryController::class, 'hotelDetails']);
+    Route::get('/hotels/{slug}/rooms', [DiscoveryController::class, 'hotelRooms']);
     Route::get('/hotels/{slug}', [DiscoveryController::class, 'hotel']);
     Route::get('/hotel-categories', [DiscoveryController::class, 'categories']);
     Route::get('/destinations', [DiscoveryController::class, 'destinations']);
