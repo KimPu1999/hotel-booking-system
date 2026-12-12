@@ -1,0 +1,18 @@
+// Migration-source ERD subset; live PostgreSQL verification is pending.
+Table users { id uuid [pk] }
+Table organizations { id uuid [pk] }
+Table hotels { id uuid [pk, ref: > organizations.id] }
+Table room_types { id uuid [pk, ref: > hotels.id] }
+Table room_type_daily_inventory { id uuid [pk, ref: > room_types.id] inventory_date date }
+Table booking_holds { id uuid [pk, ref: > users.id] }
+Table booking_hold_items { id uuid [pk, ref: > booking_holds.id] room_type_id uuid [ref: > room_types.id] }
+Table reservations { id uuid [pk, ref: > users.id] hotel_id uuid [ref: > hotels.id] booking_hold_id uuid [ref: > booking_holds.id] }
+Table reservation_rooms { id uuid [pk, ref: > reservations.id] room_type_id uuid [ref: > room_types.id] }
+Table payment_intents { id uuid [pk, ref: > reservations.id] }
+Table payment_transactions { id uuid [pk, ref: > payment_intents.id] }
+Table payment_refunds { id uuid [pk, ref: > payment_transactions.id] }
+Table notifications { id uuid [pk, ref: > users.id] }
+Table notification_deliveries { id uuid [pk, ref: > notifications.id] }
+Table support_tickets { id uuid [pk, ref: > users.id] }
+Table conversations { id uuid [pk, ref: > support_tickets.id] }
+Table conversation_messages { id uuid [pk, ref: > conversations.id] sender_id uuid [ref: > users.id] }

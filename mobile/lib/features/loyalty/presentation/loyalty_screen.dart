@@ -1,0 +1,3 @@
+import 'package:flutter/material.dart';
+import '../../../shared/widgets/brand.dart';
+class LoyaltyScreen extends StatelessWidget{const LoyaltyScreen({super.key});@override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('LUXORA Rewards')),body:ListView(padding:const EdgeInsets.all(20),children:[const Card(child:ListTile(leading:Icon(Icons.stars),title:Text('Points balance'),subtitle:Text('Points are not cash and are subject to program rules.'))),const SizedBox(height:20),Text('Rewards catalog',style:Theme.of(context).textTheme.headlineLarge),const SizedBox(height:12),const EmptyState(title:'Rewards are being prepared',message:'Your eligible rewards will appear after the loyalty program is configured.') ]));}

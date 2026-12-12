@@ -1,0 +1,23 @@
+{
+  "status": "migration-defined-unverified",
+  "database": {"engine":"PostgreSQL","host":"configured in backend/.env","port":"configured in backend/.env","connection_verified":false},
+  "catalogs_required": ["information_schema","pg_catalog","pg_class","pg_namespace","pg_attribute","pg_constraint","pg_indexes","pg_stat_user_tables","pg_stat_user_indexes"],
+  "runtime_commands_blocked": ["php artisan migrate:status","php artisan db:show"],
+  "blockers": ["backend/artisan is absent","no verified PostgreSQL connection","no live catalog export"],
+  "migration_sources": [
+    "2026_01_01_000000_create_luxora_foundation_tables.php",
+    "2026_01_02_000000_add_authentication_security_foundation.php",
+    "2026_01_03_000000_create_discovery_content_foundation.php",
+    "2026_01_04_000000_create_room_catalog_pricing_foundation.php",
+    "2026_01_05_000000_create_room_details_content_foundation.php",
+    "2026_01_06_000000_create_search_inventory_foundation.php",
+    "2026_01_07_000000_create_booking_reservation_foundation.php",
+    "2026_01_08_000000_create_payment_finance_foundation.php",
+    "2026_01_09_000000_create_customer_profile_foundation.php",
+    "2026_01_10_000000_create_customer_experience_foundation.php",
+    "2026_01_11_000000_create_marketing_loyalty_foundation.php",
+    "2026_01_12_000000_create_notifications_support_foundation.php",
+    "2026_01_13_000000_add_postgresql_operational_indexes.php"
+  ],
+  "required_live_fields": ["schema","table","column","data_type","nullable","default","primary_key","foreign_keys","unique_constraints","check_constraints","indexes","approximate_row_count","table_size","index_size","tenant_owner","model","migration_source"]
+}

@@ -1,0 +1,3 @@
+import 'package:flutter/material.dart';
+import '../../../shared/widgets/brand.dart';
+class OffersScreen extends StatelessWidget{const OffersScreen({super.key});@override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Offers')),body:ListView(padding:const EdgeInsets.all(20),children:[Text('Special offers',style:Theme.of(context).textTheme.headlineLarge),const SizedBox(height:12),const Text('Published promotions will appear here. Discounts are validated by the server.'),const SizedBox(height:24),const EmptyState(title:'No current offers',message:'Check back for LUXORA promotions and seasonal packages.') ]));}

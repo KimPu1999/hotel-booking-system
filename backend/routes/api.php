@@ -1,0 +1,56 @@
+<?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\DiscoveryController;
+use App\Http\Controllers\Api\V1\RoomController;
+use App\Http\Controllers\Api\V1\RoomDetailsController;
+use App\Http\Controllers\Api\V1\SearchController;
+use App\Http\Controllers\Api\V1\ReservationController;
+use App\Http\Controllers\Api\V1\PaymentController;
+use App\Http\Controllers\Api\V1\CustomerController;
+use App\Http\Controllers\Api\V1\CustomerExperienceController;
+use App\Http\Controllers\Api\V1\MarketingController;
+use App\Http\Controllers\Api\V1\CommunicationController;
+Route::prefix('v1')->group(function (): void {
+    Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
+    Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
+    Route::get('/version', fn () => response()->json(['success' => true, 'message' => 'Version', 'data' => ['version' => '0.1.0', 'phase' => 1], 'meta' => []]));
+    Route::get('/home', [DiscoveryController::class, 'home']);
+    Route::get('/hotels', [DiscoveryController::class, 'hotels']);
+    Route::get('/hotels/{slug}', [DiscoveryController::class, 'hotel']);
+    Route::get('/hotel-categories', [DiscoveryController::class, 'categories']);
+    Route::get('/destinations', [DiscoveryController::class, 'destinations']);
+    Route::get('/amenities', [DiscoveryController::class, 'amenities']);
+    Route::get('/offers', [DiscoveryController::class, 'offers']);
+    Route::get('/promotions', [MarketingController::class, 'promotions']);
+    Route::post('/checkout/coupons/validate', [MarketingController::class, 'validateCoupon']);
+    Route::get('/hotels/{slug}/reviews', [CustomerExperienceController::class, 'hotelReviews']);
+    Route::get('/search/suggestions', [SearchController::class, 'suggestions'])->middleware('throttle:auth');
+    Route::post('/search/hotels', [SearchController::class, 'hotels'])->middleware('throttle:auth');
+    Route::get('/room-categories', [RoomController::class, 'categories']);
+    Route::get('/room-types', [RoomController::class, 'index']);
+    Route::get('/room-types/{id}', [RoomController::class, 'show']);
+    Route::post('/room-types/{id}/price-estimate', [RoomController::class, 'estimate']);
+    Route::get('/room-types/{id}/details', [RoomDetailsController::class, 'details']);
+    Route::get('/room-types/{id}/gallery', [RoomDetailsController::class, 'gallery']);
+    Route::get('/room-types/{id}/policies', [RoomDetailsController::class, 'policies']);
+    Route::get('/room-types/{id}/related', [RoomDetailsController::class, 'related']);
+    Route::post('/room-types/compare', [RoomDetailsController::class, 'compare']);
+    Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:auth');
+    Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:auth');
+    Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:auth');
+    Route::post('/auth/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:auth');
+    Route::get('/auth/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])->middleware(['signed','throttle:auth']);
+    Route::middleware('auth:sanctum')->group(function (): void {
+        Route::post('/auth/email/resend', [AuthController::class, 'resendVerification'])->middleware('throttle:auth');
+        Route::post('/auth/logout', [AuthController::class, 'logout']); Route::post('/auth/logout-all', [AuthController::class, 'logoutAll']); Route::get('/auth/me', [AuthController::class, 'me']); Route::post('/auth/change-password', [AuthController::class, 'changePassword'])->middleware('throttle:auth');
+        Route::post('/booking-sessions', [ReservationController::class, 'createSession']); Route::get('/booking-sessions/{id}', [ReservationController::class, 'session']); Route::post('/booking-holds', [ReservationController::class, 'createHold']); Route::get('/booking-holds/{id}', [ReservationController::class, 'hold']); Route::post('/booking-holds/{id}/release', [ReservationController::class, 'releaseHold']); Route::post('/reservations', [ReservationController::class, 'createReservation']);
+        Route::get('/reservations/{reservationId}/payment-methods', [PaymentController::class, 'methods']); Route::post('/reservations/{reservationId}/payment-intents', [PaymentController::class, 'intent']); Route::get('/payment-history', [PaymentController::class, 'history']);
+        Route::get('/customer/profile', [CustomerController::class, 'profile']); Route::patch('/customer/profile', [CustomerController::class, 'updateProfile']); Route::get('/customer/preferences', [CustomerController::class, 'preferences']); Route::patch('/customer/preferences', [CustomerController::class, 'updatePreferences']); Route::get('/customer/guests', [CustomerController::class, 'guests']); Route::post('/customer/guests', [CustomerController::class, 'createGuest']); Route::get('/customer/bookings', [CustomerController::class, 'bookings']); Route::get('/customer/bookings/{id}', [CustomerController::class, 'booking']); Route::post('/customer/bookings/{id}/cancel', [CustomerController::class, 'cancelBooking']); Route::post('/customer/privacy/export', [CustomerController::class, 'privacyExport']); Route::post('/customer/privacy/delete', [CustomerController::class, 'deleteAccount']);
+        Route::get('/customer/wishlist', [CustomerExperienceController::class, 'wishlist']); Route::post('/customer/wishlist/items', [CustomerExperienceController::class, 'addWishlistItem']); Route::delete('/customer/wishlist/items/{id}', [CustomerExperienceController::class, 'removeWishlistItem']); Route::post('/customer/reviews', [CustomerExperienceController::class, 'createReview']); Route::post('/reviews/{id}/helpful', [CustomerExperienceController::class, 'helpful']);
+        Route::get('/customer/loyalty/account', [MarketingController::class, 'loyalty']); Route::post('/customer/loyalty/rewards/{id}/redeem', [MarketingController::class, 'redeemReward']);
+        Route::get('/customer/notifications', [CommunicationController::class, 'notifications']); Route::get('/customer/notifications/unread', [CommunicationController::class, 'unread']); Route::post('/customer/notifications/{id}/read', [CommunicationController::class, 'read']); Route::post('/customer/notifications/read-all', [CommunicationController::class, 'readAll']); Route::post('/customer/devices', [CommunicationController::class, 'registerDevice']); Route::get('/customer/support/tickets', [CommunicationController::class, 'tickets']); Route::post('/customer/support/tickets', [CommunicationController::class, 'createTicket']); Route::get('/customer/support/tickets/{id}', [CommunicationController::class, 'ticket']); Route::post('/customer/support/tickets/{id}/messages', [CommunicationController::class, 'message']);
+    });
+    Route::middleware('web')->prefix('admin/auth')->group(function (): void { Route::post('/login', [AuthController::class, 'adminLogin'])->middleware('throttle:auth'); Route::post('/logout', [AuthController::class, 'adminLogout']); Route::get('/me', [AuthController::class, 'adminMe']); });
+});
+

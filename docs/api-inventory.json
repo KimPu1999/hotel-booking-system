@@ -1,0 +1,19 @@
+{
+  "source": "backend/routes/api.php",
+  "generated_at": "2026-12-12",
+  "runtime_command": "php artisan route:list --json",
+  "runtime_result": "UNAVAILABLE: backend/artisan does not exist",
+  "records": [
+    {"method":"GET","uri":"/api/v1/health","handler":"Closure","auth":"public"},
+    {"method":"GET","uri":"/api/v1/ready","handler":"Closure","auth":"public"},
+    {"method":"GET","uri":"/api/v1/version","handler":"Closure","auth":"public"},
+    {"method":"GET|POST","uri":"/api/v1/discovery-content","handler":"DiscoveryController","auth":"public","note":"See route declarations for individual discovery URIs"},
+    {"method":"GET|POST","uri":"/api/v1/search-rooms-details","handler":"SearchController|RoomController|RoomDetailsController","auth":"public","note":"See route declarations for individual search/room URIs"},
+    {"method":"POST|GET","uri":"/api/v1/auth/*","handler":"AuthController","auth":"public/signed/sanctum"},
+    {"method":"POST|GET","uri":"/api/v1/booking-sessions|booking-holds|reservations|payment-history","handler":"ReservationController|PaymentController","auth":"sanctum"},
+    {"method":"GET|POST|PATCH|DELETE","uri":"/api/v1/customer/*|/api/v1/reviews/*","handler":"CustomerController|CustomerExperienceController|MarketingController","auth":"sanctum"},
+    {"method":"GET|POST","uri":"/api/v1/customer/notifications|devices|support/*","handler":"CommunicationController","auth":"sanctum"},
+    {"method":"GET|POST","uri":"/api/v1/admin/auth/*","handler":"AuthController","auth":"web"}
+  ],
+  "limitation": "The compact grouped records above are paired with the exact source route file. A full runtime route export must be regenerated once Laravel bootstrap/artisan is restored. No endpoint is marked runtime-verified solely from route presence."
+}

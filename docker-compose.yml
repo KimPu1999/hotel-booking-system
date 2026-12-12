@@ -1,0 +1,40 @@
+services:
+  backend:
+    build: ./infrastructure/backend
+    env_file: ./backend/.env
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [luxora]
+  worker:
+    build: ./infrastructure/backend
+    env_file: ./backend/.env
+    command: php artisan queue:work --sleep=3 --tries=3
+    depends_on: [backend, redis]
+    networks: [luxora]
+  admin:
+    build: ./infrastructure/admin
+    env_file: ./admin/.env
+    ports: ["5173:5173"]
+    depends_on: [backend]
+    networks: [luxora]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: luxora
+      POSTGRES_USER: luxora
+      POSTGRES_PASSWORD: luxora_local_only
+    ports: ["5433:5432"]
+    volumes: [luxora-postgres:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U luxora -d luxora"], interval: 5s, timeout: 5s, retries: 10 }
+    networks: [luxora]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    volumes: [luxora-redis:/data]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10 }
+    networks: [luxora]
+volumes: { luxora-postgres: {}, luxora-redis: {} }
+networks: { luxora: {} }
+

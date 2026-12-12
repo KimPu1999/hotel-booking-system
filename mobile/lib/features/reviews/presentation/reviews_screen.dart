@@ -1,0 +1,3 @@
+import 'package:flutter/material.dart';
+import '../../../shared/widgets/brand.dart';
+class ReviewsScreen extends StatelessWidget{const ReviewsScreen({super.key});@override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Reviews')),body:ListView(padding:const EdgeInsets.all(20),children:[Text('Share your stay',style:Theme.of(context).textTheme.headlineLarge),const SizedBox(height:12),const Text('Only completed stays are eligible. Submitted reviews are moderated before publication.'),const SizedBox(height:24),PrimaryButton(label:'View eligible stays',onPressed:null)]));}
