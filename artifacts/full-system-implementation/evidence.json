@@ -1,0 +1,10 @@
+{
+  "verified_at": "2026-12-12",
+  "database": {"name": "luxora", "host": "127.0.0.1", "port": 5433, "migrations": "2026_01_01 through 2026_01_23 ran", "organizations": 3, "hotels": 6, "room_types": 24, "rooms": 120, "inventory_rows": 2880, "customer_profiles": 30, "reservations": 40},
+  "customer": {"url": "http://127.0.0.1:3000", "build": "pass", "typecheck": "pass", "tests": "pass"},
+  "admin": {"url": "http://127.0.0.1:5173", "build": "pass", "typecheck": "pass", "lint": "pass", "tests": "pass"},
+  "api": {"availability_search": 200, "unauthenticated_admin_reservations": 401},
+  "redis": "blocked",
+  "browser": "not_run",
+  "release_decision": "no-go"
+}

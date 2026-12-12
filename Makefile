@@ -1,4 +1,4 @@
-.PHONY: setup doctor migrate status backend admin website logs test build verify
+.PHONY: setup doctor migrate seed-demo status backend admin website logs test build verify
 
 setup:
 	cd backend && composer install --no-interaction --prefer-dist
@@ -11,6 +11,9 @@ doctor:
 
 migrate:
 	cd backend && php artisan migrate
+
+seed-demo:
+	cd backend && php artisan luxora:seed-demo --force-local
 
 status:
 	cd backend && php artisan migrate:status

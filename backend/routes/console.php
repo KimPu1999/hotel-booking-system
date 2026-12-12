@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use App\Support\PasswordPolicy;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Redis;
+use Database\Seeders\DemoDataSeeder;
 
 Artisan::command('luxora:status', function (): void {
     $this->info('LUXORA application console is available.');
@@ -65,3 +66,12 @@ Artisan::command('luxora:create-super-admin', function (): void {
     });
     $this->info('Platform Super Admin created. Complete MFA enrollment before production use.');
 })->purpose('Create the initial LUXORA Platform Super Admin without printing credentials');
+
+Artisan::command('luxora:seed-demo {--force-local : Confirm that this is an explicitly authorized local/test seed}', function (): int {
+    if (! in_array(app()->environment(), ['local', 'testing'], true) || ! $this->option('force-local')) {
+        $this->error('Demo data seeding is restricted to an explicitly authorized local/testing environment. Use --force-local.');
+        return 1;
+    }
+    $this->call('db:seed', ['--class' => DemoDataSeeder::class, '--force' => true]);
+    return 0;
+})->purpose('Seed idempotent synthetic LUXORA catalog and inventory for local/testing only');
