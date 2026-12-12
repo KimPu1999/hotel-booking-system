@@ -1,0 +1,14 @@
+{
+  "verified_at": "2026-12-12",
+  "active_organizations": 3,
+  "pending_hotels": 0,
+  "approved_open_hotels": 6,
+  "reservations": 40,
+  "admin_crud_connected": ["organizations", "hotels", "reservations"],
+  "backend_phpunit": "3 tests, 13 assertions pass",
+  "admin_frontend": "typecheck/lint/test/build pass",
+  "customer_public_api": {"hotels": 200, "availability_search": 200},
+  "redis": "blocked",
+  "browser": "not_run",
+  "overall_release": "no-go"
+}

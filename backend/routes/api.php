@@ -92,6 +92,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/organizations/{id}', [PlatformController::class, 'organization'])->middleware('admin.permission:platform.organizations.view');
         Route::post('/organizations/{id}/status/{status}', [PlatformController::class, 'organizationStatus'])->middleware('admin.permission:platform.organizations.update');
         Route::get('/hotels', [PlatformController::class, 'hotels'])->middleware('admin.permission:platform.hotels.view');
+        Route::post('/hotels', [PlatformController::class, 'createHotel'])->middleware('admin.permission:platform.hotels.create');
         Route::post('/hotels/{id}/{action}', [PlatformController::class, 'hotelApproval'])->middleware('admin.permission:platform.hotels.review');
         Route::get('/administrators', [PlatformController::class, 'administrators'])->middleware('admin.permission:platform.administrators.view');
         Route::get('/customers', [PlatformController::class, 'customers'])->middleware('admin.permission:platform.customers.view');
