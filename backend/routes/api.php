@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\V1\ManagerController;
 use App\Http\Controllers\Api\V1\FrontDeskController;
 use App\Http\Controllers\Api\V1\OperationsController;
 use App\Http\Controllers\Api\V1\HrController;
+use App\Http\Controllers\Api\V1\FinanceController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -158,6 +159,16 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/leave-requests', [HrController::class, 'leave'])->middleware('admin.permission:hr.leave.view');
         Route::get('/payroll', [HrController::class, 'payroll'])->middleware('admin.permission:hr.payroll.view');
         Route::get('/audit-logs', [HrController::class, 'auditLogs'])->middleware('admin.permission:hr.reports.view');
+    });
+    Route::prefix('admin/finance')->middleware(['web', 'auth', 'finance.access'])->group(function (): void {
+        Route::get('/context', [FinanceController::class, 'context']);
+        Route::get('/dashboard', [FinanceController::class, 'dashboard'])->middleware('admin.permission:finance.dashboard.view');
+        Route::get('/accounts', [FinanceController::class, 'accounts'])->middleware('admin.permission:finance.accounts.view');
+        Route::get('/ledger', [FinanceController::class, 'ledger'])->middleware('admin.permission:finance.ledger.view');
+        Route::get('/trial-balance', [FinanceController::class, 'trialBalance'])->middleware('admin.permission:finance.statements.view');
+        Route::get('/profit-loss', [FinanceController::class, 'profitLoss'])->middleware('admin.permission:finance.statements.view');
+        Route::get('/periods', [FinanceController::class, 'periods'])->middleware('admin.permission:finance.periods.close');
+        Route::get('/reconciliation', [FinanceController::class, 'reconciliation'])->middleware('admin.permission:finance.audit.view');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });
