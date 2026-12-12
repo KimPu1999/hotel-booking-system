@@ -9,7 +9,7 @@ Date: 2026-12-12
 - Added `admin.access` and `admin.permission` middleware aliases.
 - Added protected admin endpoints for effective permissions, dashboard context, administrators, roles, permissions, organizations, hotels, and audit logs.
 - Added protected last-active-Platform-Super-Admin safeguards.
-- Added `luxora:create-super-admin`, which prompts for email/name/password, validates a 12-character minimum, hashes the password, never logs it, rejects duplicate emails, and requires MFA enrollment before production use.
+- Added `luxora:create-super-admin`, which prompts for email/name/password, validates the centralized 8–12 character complexity policy, hashes the password, never logs it, rejects duplicate emails, and requires MFA enrollment before production use.
 - Added additive admin security migration for MFA state, invitation tokens, account lifecycle timestamps, and suspension metadata.
 - Added maintained Google2FA TOTP enrollment, verification, replay protection, failed-attempt lockout, and single-use recovery codes.
 - Added single-use, hashed-token administrator invitations with expiration, revocation, and atomic acceptance/membership assignment.

@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\Password;
+use App\Support\PasswordPolicy;
 use Illuminate\Support\Str;
 
 class AdminController extends Controller
@@ -50,7 +50,7 @@ class AdminController extends Controller
 
     public function createUser(Request $request): JsonResponse
     {
-        $data = $request->validate(['name' => ['required', 'string', 'max:120'], 'email' => ['required', 'email', 'max:255', 'unique:users,email'], 'password' => ['required', 'confirmed', Password::min(12)], 'platform_role' => ['required', 'string', 'max:80', 'not_in:customer']]);
+        $data = $request->validate(['name' => ['required', 'string', 'max:120'], 'email' => ['required', 'email', 'max:255', 'unique:users,email'], 'password' => PasswordPolicy::rules(), 'platform_role' => ['required', 'string', 'max:80', 'not_in:customer']]);
         $user = User::create(['name' => trim($data['name']), 'email' => strtolower($data['email']), 'password' => Hash::make($data['password']), 'platform_role' => $data['platform_role'], 'status' => 'active', 'email_verified_at' => now()]);
         DB::table('audit_logs')->insert(['id' => (string) str()->uuid(), 'actor_id' => $request->user()->id, 'action' => 'admin.created', 'resource_type' => 'user', 'resource_id' => $user->id, 'request_id' => $request->header('X-Request-ID'), 'metadata' => json_encode(['platform_role' => $user->platform_role]), 'created_at' => now(), 'updated_at' => now()]);
         return $this->ok('Administrator created', ['user' => $user->only(['id', 'name', 'email', 'platform_role', 'status'])]);
@@ -83,7 +83,7 @@ class AdminController extends Controller
     public function revokeInvitation(Request $request,string $id): JsonResponse { $updated=DB::table('admin_invitations')->where('id',$id)->where('status','pending')->update(['status'=>'revoked','revoked_at'=>now(),'updated_at'=>now()]); abort_unless($updated,404,'Invitation not found.'); return $this->ok('Invitation revoked'); }
     public function acceptInvitation(Request $request): JsonResponse
     {
-        $data=$request->validate(['token'=>['required','string'],'name'=>['nullable','string','max:120'],'password'=>['required','confirmed',Password::min(12)]]); $invitation=DB::table('admin_invitations')->where('token_hash',hash('sha256',$data['token']))->where('status','pending')->first(); abort_unless($invitation && now()->lessThan($invitation->expires_at),422,'Invitation is invalid or expired.');
+        $data=$request->validate(['token'=>['required','string'],'name'=>['nullable','string','max:120'],'password'=>PasswordPolicy::rules()]); $invitation=DB::table('admin_invitations')->where('token_hash',hash('sha256',$data['token']))->where('status','pending')->first(); abort_unless($invitation && now()->lessThan($invitation->expires_at),422,'Invitation is invalid or expired.');
         $result=DB::transaction(function()use($invitation,$data){$user=User::where('email',$invitation->email)->first(); if($user) abort(422,'An account already exists for this invitation.'); $user=User::create(['name'=>$data['name']??$invitation->name??'LUXORA Administrator','email'=>$invitation->email,'password'=>Hash::make($data['password']),'platform_role'=>'staff','status'=>'active','email_verified_at'=>now(),'activated_at'=>now(),'password_changed_at'=>now()]); if($invitation->organization_id){$membershipId=(string)Str::uuid();DB::table('organization_memberships')->insert(['id'=>$membershipId,'organization_id'=>$invitation->organization_id,'user_id'=>$user->id,'created_at'=>now(),'updated_at'=>now()]);DB::table('membership_role_assignments')->insert(['id'=>(string)Str::uuid(),'role_id'=>$invitation->role_id,'organization_membership_id'=>$membershipId,'created_at'=>now(),'updated_at'=>now()]);} if($invitation->hotel_id){$membershipId=(string)Str::uuid();DB::table('hotel_memberships')->insert(['id'=>$membershipId,'hotel_id'=>$invitation->hotel_id,'user_id'=>$user->id,'created_at'=>now(),'updated_at'=>now()]);DB::table('membership_role_assignments')->insert(['id'=>(string)Str::uuid(),'role_id'=>$invitation->role_id,'hotel_membership_id'=>$membershipId,'created_at'=>now(),'updated_at'=>now()]);} DB::table('admin_invitations')->where('id',$invitation->id)->update(['status'=>'accepted','accepted_at'=>now(),'updated_at'=>now()]); return $user;}); return $this->ok('Invitation accepted',['user'=>$result->only(['id','name','email','status'])]);
     }
 }

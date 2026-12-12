@@ -4,7 +4,8 @@ use Illuminate\Support\Facades\Artisan;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rules\Password;
+use App\Support\PasswordPolicy;
+use Illuminate\Support\Facades\Validator;
 
 Artisan::command('luxora:status', function (): void {
     $this->info('LUXORA application console is available.');
@@ -13,11 +14,12 @@ Artisan::command('luxora:status', function (): void {
 Artisan::command('luxora:create-super-admin', function (): void {
     $email = strtolower(trim($this->ask('Administrator email')));
     $name = trim($this->ask('Administrator name', 'Platform Super Admin'));
-    $password = $this->secret('Password (minimum 12 characters)');
+    $password = $this->secret('Password (8–12 characters, mixed case, number, special character)');
     $confirmation = $this->secret('Confirm password');
 
-    if (! filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 12 || $password !== $confirmation) {
-        $this->error('A valid email and matching password of at least 12 characters are required.');
+    $validation = Validator::make(['password' => $password, 'password_confirmation' => $confirmation], ['password' => PasswordPolicy::rules()]);
+    if (! filter_var($email, FILTER_VALIDATE_EMAIL) || $validation->fails()) {
+        $this->error('A valid email and matching password of 8–12 characters with upper/lowercase, number, and special character are required.');
         return;
     }
     if (User::where('email', $email)->exists()) {

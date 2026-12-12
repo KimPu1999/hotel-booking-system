@@ -3,7 +3,7 @@
 ## Implemented
 
 - Authentication security migration for account status, locale/theme preferences, login attempts, sessions, reset tokens, and Sanctum token storage
-- Customer registration with terms acceptance, normalized email, 12-character password minimum, pending verification state, and customer-only role assignment
+- Customer registration with terms acceptance, normalized email, centralized 8–12 character password policy, pending verification state, and customer-only role assignment
 - Customer login status checks, verification gating, scoped expiring token issuance, logout, logout-all, password change, forgot-password, reset-password, verification, and resend endpoints
 - Admin session login/logout/me endpoints with CSRF-cookie-compatible frontend request flow and customer rejection
 - Flutter secure token storage abstraction, auth repository, explicit auth states, onboarding, login, and verification screens
