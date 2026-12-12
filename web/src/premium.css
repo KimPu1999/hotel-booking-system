@@ -370,6 +370,15 @@ footer {
 .amenity-list { display: flex; flex-wrap: wrap; gap: .6rem; }
 .amenity-list span { border: 1px solid var(--line); border-radius: 999px; padding: .4rem .7rem; color: var(--muted); }
 .policy-card { border-left: 2px solid var(--gold); padding: .8rem 1rem; background: var(--surface-muted); }
+.checkout-page { max-width: 760px; }
+.checkout-steps { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+.checkout-steps span { border: 1px solid var(--line); border-radius: 999px; padding: .45rem .7rem; color: var(--muted); }
+.checkout-steps span.active { border-color: var(--gold); color: var(--text); }
+.checkout-card { display: grid; gap: 1rem; max-width: 560px; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.checkout-card label { display: grid; gap: .35rem; }
+.checkout-card .checkbox { display: flex; align-items: flex-start; gap: .5rem; }
+.checkout-card .checkbox input { width: auto; }
+.hold-notice { color: var(--gold); font-weight: 600; }
 @media (max-width: 600px) { .room-card { grid-template-columns: 1fr; } .room-actions { align-items: stretch; flex-direction: column; } }
 .listing-controls { display: grid; grid-template-columns: 2fr repeat(3, 1fr) auto; gap: .65rem; align-items: end; padding: 1rem; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); }
 .listing-controls input, .listing-controls select { min-width: 0; }
