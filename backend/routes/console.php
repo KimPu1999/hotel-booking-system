@@ -6,10 +6,37 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use App\Support\PasswordPolicy;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Redis;
 
 Artisan::command('luxora:status', function (): void {
     $this->info('LUXORA application console is available.');
 })->purpose('Report LUXORA console availability');
+
+Artisan::command('luxora:env-check', function (): int {
+    $criticalFailure = false;
+    $this->line('LUXORA environment check');
+    $key = (string) config('app.key');
+    $this->line('APP_KEY: '.($key !== '' ? 'PASS (value hidden)' : 'FAIL (missing)'));
+    if ($key === '') $criticalFailure = true;
+
+    foreach (['database' => fn () => DB::connection()->getPdo(), 'redis' => fn () => Redis::connection()->ping()] as $name => $probe) {
+        try {
+            $probe();
+            $this->line(strtoupper($name).': PASS');
+        } catch (Throwable $exception) {
+            $this->line(strtoupper($name).': BLOCKED ('.$exception::class.')');
+            $criticalFailure = true;
+        }
+    }
+
+    $this->line('Session driver: '.(string) config('session.driver'));
+    $this->line('Cache store: '.(string) config('cache.default'));
+    $this->line('Queue connection: '.(string) config('queue.default'));
+    $this->line('Sanctum stateful domains: '.implode(',', (array) config('sanctum.stateful')));
+    $this->line('CORS credentials: '.(config('cors.supports_credentials') ? 'enabled' : 'disabled'));
+    $this->line('Admin URL: '.(string) config('app.admin_url', env('ADMIN_URL', 'not configured')));
+    return $criticalFailure ? 1 : 0;
+})->purpose('Check environment, encryption, database, Redis and authentication configuration without exposing secrets');
 
 Artisan::command('luxora:create-super-admin', function (): void {
     $email = strtolower(trim($this->ask('Administrator email')));

@@ -56,7 +56,7 @@ return new class extends Migration {
         Schema::create('chart_accounts', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->foreignUuid('accounting_book_id')->constrained()->cascadeOnDelete();
-            $table->foreignUuid('parent_id')->nullable()->constrained('chart_accounts')->restrictOnDelete();
+            $table->uuid('parent_id')->nullable();
             $table->string('account_code');
             $table->string('account_name');
             $table->string('account_type');
@@ -66,6 +66,10 @@ return new class extends Migration {
             $table->string('status')->default('active')->index();
             $table->timestamps();
             $table->unique(['accounting_book_id', 'account_code']);
+        });
+
+        Schema::table('chart_accounts', function (Blueprint $table): void {
+            $table->foreign('parent_id', 'chart_accounts_parent_id_foreign')->references('id')->on('chart_accounts')->restrictOnDelete();
         });
 
         Schema::create('journal_entries', function (Blueprint $table): void {
