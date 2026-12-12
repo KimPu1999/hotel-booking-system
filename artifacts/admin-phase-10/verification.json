@@ -1,0 +1,9 @@
+{
+  "phase": "admin-10-role-permission-management",
+  "verified_at": "2026-12-12",
+  "decision": "NO-GO",
+  "passed": ["php-lint", "composer-validate", "access-control-route-list-11", "artisan-version", "phpunit-1-test", "admin-typecheck", "admin-eslint", "admin-vitest-1-test", "admin-production-build", "git-diff-check"],
+  "blocked": ["postgresql-authorization-tests", "redis-revocation-tests"],
+  "unverified": ["browser-responsive", "flutter", "websocket-security", "concurrency", "tenant-isolation", "privilege-escalation-live", "approval-workflows", "temporary-emergency-access"],
+  "destructive_database_commands_run": false
+}

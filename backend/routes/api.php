@@ -20,6 +20,7 @@ use App\Http\Controllers\Api\V1\OperationsController;
 use App\Http\Controllers\Api\V1\HrController;
 use App\Http\Controllers\Api\V1\FinanceController;
 use App\Http\Controllers\Api\V1\EngagementController;
+use App\Http\Controllers\Api\V1\AccessControlController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -181,6 +182,19 @@ Route::prefix('v1')->group(function (): void {
     Route::prefix('admin/support')->middleware(['web', 'auth', 'engagement.access'])->group(function (): void {
         Route::get('/dashboard', [EngagementController::class, 'supportDashboard'])->middleware('admin.permission:support.dashboard.view');
         Route::get('/tickets', [EngagementController::class, 'tickets'])->middleware('admin.permission:support.tickets.view');
+    });
+    Route::prefix('admin/access-control')->middleware(['web', 'auth', 'admin.access'])->group(function (): void {
+        Route::get('/dashboard', [AccessControlController::class, 'dashboard'])->middleware('admin.permission:access.dashboard.view');
+        Route::get('/administrators', [AccessControlController::class, 'administrators'])->middleware('admin.permission:access.administrators.view');
+        Route::get('/administrators/{id}', [AccessControlController::class, 'administrator'])->middleware('admin.permission:access.administrators.view');
+        Route::post('/administrators/{id}/suspend', [AccessControlController::class, 'suspend'])->middleware('admin.permission:access.administrators.suspend');
+        Route::post('/administrators/{id}/reactivate', [AccessControlController::class, 'reactivate'])->middleware('admin.permission:access.administrators.manage');
+        Route::post('/administrators/{id}/revoke-sessions', [AccessControlController::class, 'revokeSessions'])->middleware('admin.permission:access.sessions.revoke');
+        Route::get('/roles', [AccessControlController::class, 'roles'])->middleware('admin.permission:access.roles.view');
+        Route::get('/permissions', [AccessControlController::class, 'permissions'])->middleware('admin.permission:access.permissions.view');
+        Route::get('/memberships', [AccessControlController::class, 'memberships'])->middleware('admin.permission:access.memberships.view');
+        Route::post('/permission-simulator/evaluate', [AccessControlController::class, 'simulator'])->middleware('admin.permission:access.simulator.evaluate');
+        Route::get('/audit-logs', [AccessControlController::class, 'auditLogs'])->middleware('admin.permission:access.audit.view');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });

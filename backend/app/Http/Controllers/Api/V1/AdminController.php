@@ -29,9 +29,21 @@ class AdminController extends Controller
         return $this->ok('Dashboard context loaded', ['role' => $user->platform_role, 'organizations' => Access::organizations($user)->count(), 'hotels' => $hotels->count(), 'permissions' => Access::permissions($user), 'reservations' => DB::table('reservations')->whereIn('hotel_id', $hotelIds)->count()]);
     }
 
+    private function scopedAdministratorQuery(Request $request)
+    {
+        $query = User::query()->where('platform_role', '!=', 'customer')->whereNull('deleted_at');
+        if (! Access::isPlatformAdmin($request->user())) {
+            $organizationIds = DB::table('organization_memberships')->where('user_id', $request->user()->id)->pluck('organization_id');
+            $hotelIds = DB::table('hotel_memberships')->where('user_id', $request->user()->id)->pluck('hotel_id');
+            $userIds = DB::table('organization_memberships')->whereIn('organization_id', $organizationIds)->pluck('user_id')->merge(DB::table('hotel_memberships')->whereIn('hotel_id', $hotelIds)->pluck('user_id'))->unique();
+            $query->whereIn('id', $userIds);
+        }
+        return $query;
+    }
+
     public function users(Request $request): JsonResponse
     {
-        $query = User::query()->select(['id', 'name', 'email', 'platform_role', 'status', 'last_login_at', 'created_at']);
+        $query = $this->scopedAdministratorQuery($request)->select(['id', 'name', 'email', 'platform_role', 'status', 'last_login_at', 'created_at']);
         if ($request->filled('search')) $query->where(fn ($q) => $q->where('name', 'ilike', '%'.$request->input('search').'%')->orWhere('email', 'ilike', '%'.$request->input('search').'%'));
         return $this->ok('Administrators loaded', $query->where('platform_role', '!=', 'customer')->latest()->paginate(min(max((int) $request->input('per_page', 25), 1), 100)));
     }
@@ -46,7 +58,8 @@ class AdminController extends Controller
 
     public function updateUser(Request $request, string $id): JsonResponse
     {
-        $user = User::findOrFail($id); $data = $request->validate(['name' => ['sometimes', 'string', 'max:120'], 'platform_role' => ['sometimes', 'string', 'max:80', 'not_in:customer'], 'status' => ['sometimes', 'in:active,suspended,disabled']]);
+        $user = $this->scopedAdministratorQuery($request)->whereKey($id)->firstOrFail(); $data = $request->validate(['name' => ['sometimes', 'string', 'max:120'], 'platform_role' => ['sometimes', 'string', 'max:80', 'not_in:customer'], 'status' => ['sometimes', 'in:active,suspended,disabled']]);
+        abort_unless(Access::isPlatformAdmin($request->user()) || ! array_key_exists('platform_role', $data), 403, 'Only platform administrators may change platform roles.');
         if ($user->id === $request->user()->id && (($data['status'] ?? $user->status) !== 'active' || ($data['platform_role'] ?? $user->platform_role) !== 'super_admin')) abort(422, 'The current platform administrator cannot remove its own active access.');
         if ($user->platform_role === 'super_admin' && (($data['status'] ?? $user->status) !== 'active' || ($data['platform_role'] ?? $user->platform_role) !== 'super_admin') && User::where('platform_role', 'super_admin')->where('status', 'active')->count() <= 1) abort(422, 'The last active Platform Super Admin is protected.');
         $user->update($data); return $this->ok('Administrator updated', ['user' => $user->fresh()->only(['id', 'name', 'email', 'platform_role', 'status'])]);
