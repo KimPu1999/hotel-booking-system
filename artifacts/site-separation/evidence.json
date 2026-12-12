@@ -1,0 +1,10 @@
+{
+  "verified_at": "2026-12-12",
+  "timezone": "Asia/Yangon",
+  "customer": {"dev_url": "http://127.0.0.1:3000", "typecheck": "pass", "build": "pass"},
+  "admin": {"dev_url": "http://127.0.0.1:5173", "typecheck": "pass", "lint": "pass", "tests": "pass", "build": "pass"},
+  "backend": {"health_http": 200, "csrf_http": 204, "postgres": "pass", "migrations": "2026_01_01 through 2026_01_23 ran", "redis": "blocked"},
+  "cors": {"customer_origin": "pass", "admin_origin": "pass"},
+  "browser": "not_run",
+  "release_decision": "no-go"
+}

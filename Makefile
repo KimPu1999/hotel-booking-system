@@ -22,7 +22,7 @@ admin:
 	cd admin && npm run dev -- --host 127.0.0.1 --port 5173
 
 website:
-	cd web && npm run dev -- --host 127.0.0.1 --port 5174
+	cd web && npm run dev -- --host 127.0.0.1 --port 3000
 
 logs:
 	tail -f backend/storage/logs/laravel.log
