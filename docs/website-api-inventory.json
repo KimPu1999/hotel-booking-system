@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-12",
+  "source": "backend/routes/api.php",
+  "runtime_route_count": 73,
+  "runtime_command": "php artisan route:list --json",
+  "status": "PARTIAL",
+  "verified": ["GET /api/v1/health", "GET /api/v1/version", "GET /up", "GET /api/v1/auth/me without credentials returns JSON 401"],
+  "blocked": ["Database-backed endpoints require PostgreSQL role/database", "Redis-backed endpoints require Redis on 127.0.0.1:6379"],
+  "known_gaps": ["No admin CRUD API routes", "No public frontend consuming these APIs", "No runtime PostgreSQL migration verification", "No payment webhook route identified"]
+}

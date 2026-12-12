@@ -1,0 +1,10 @@
+[
+  {"id":"WEB-001","severity":"P1","area":"public-website","status":"OPEN","defect":"Public React client is a route/design foundation; booking, customer account, and payment flows are not yet connected end-to-end.","evidence":"web/ builds and exposes route surfaces, but mutation flows require backend data/services."},
+  {"id":"ADM-001","severity":"P1","area":"admin","status":"OPEN","defect":"Admin navigation modules render a foundation placeholder rather than CRUD pages.","evidence":"admin/src/main.tsx Module component displays backend-required/unavailable state."},
+  {"id":"API-001","severity":"P0","area":"database","status":"BLOCKED","defect":"Configured PostgreSQL role luxora is unavailable on 127.0.0.1:5433.","evidence":"psql returned FATAL: role luxora does not exist."},
+  {"id":"API-002","severity":"P1","area":"redis","status":"BLOCKED","defect":"Redis is unavailable on 127.0.0.1:6379.","evidence":"TCP connection refused."},
+  {"id":"MOB-001","severity":"P2","area":"mobile","status":"UNVERIFIED","defect":"Flutter checks could not run because Flutter is not installed.","evidence":"flutter command not found."},
+  {"id":"FE-001","severity":"P2","area":"admin","status":"FIXED","defect":"Admin lint command had no ESLint flat configuration.","evidence":"Added admin/eslint.config.js; npm run lint passes."},
+  {"id":"FE-002","severity":"P2","area":"admin","status":"FIXED","defect":"Vite ImportMeta environment types and Myanmar translation typing were missing.","evidence":"Added vite-env.d.ts and widened translation prop type; typecheck/build pass."},
+  {"id":"FE-003","severity":"P2","area":"admin","status":"FIXED","defect":"Admin test command had no test files.","evidence":"Added localization smoke test; npm run test passes."}
+]

@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-12",
+  "status_definitions": {
+    "VERIFIED": "Live request or automated test passed",
+    "PARTIAL": "Route or shell exists but required functionality is incomplete",
+    "MISSING": "No implementation exists",
+    "BLOCKED": "Verification requires unavailable infrastructure",
+    "UNVERIFIED": "Not tested"
+  },
+  "applications": {
+    "public_booking_website": {"directory": "web", "status": "PARTIAL", "evidence": "Public React/Vite client now exists and builds; database-backed discovery and booking/payment integration remain blocked or incomplete."},
+    "admin": {"directory": "admin", "status": "PARTIAL", "evidence": "React shell renders and builds; management modules are placeholder views without backend CRUD routes."},
+    "mobile": {"directory": "mobile", "status": "UNVERIFIED", "evidence": "Flutter SDK is not installed in the verification environment."},
+    "backend": {"directory": "backend", "status": "VERIFIED", "evidence": "Laravel boots, route:list succeeds, and health endpoint returns HTTP 200."}
+  },
+  "public_pages": [
+    {"path":"/","status":"PARTIAL"},{"path":"/hotels","status":"PARTIAL"},{"path":"/hotels/:slug","status":"PARTIAL"},{"path":"/rooms","status":"PARTIAL"},{"path":"/rooms/:id","status":"PARTIAL"},{"path":"/destinations","status":"PARTIAL"},{"path":"/search","status":"PARTIAL"},{"path":"/booking","status":"PARTIAL"},{"path":"/checkout","status":"PARTIAL"},{"path":"/payment","status":"PARTIAL"},{"path":"/booking-confirmation","status":"PARTIAL"},{"path":"/offers","status":"PARTIAL"},{"path":"/about","status":"PARTIAL"},{"path":"/contact","status":"PARTIAL"},{"path":"/faq","status":"PARTIAL"},{"path":"/privacy","status":"PARTIAL"},{"path":"/terms","status":"PARTIAL"},{"path":"/cancellation-policy","status":"PARTIAL"},{"path":"/refund-policy","status":"PARTIAL"},{"path":"/login","status":"PARTIAL"},{"path":"/register","status":"PARTIAL"},{"path":"/my-bookings","status":"PARTIAL"},{"path":"/wishlist","status":"PARTIAL"},{"path":"/profile","status":"PARTIAL"},{"path":"/notifications","status":"PARTIAL"},{"path":"/support","status":"PARTIAL"},{"path":"/account/delete","status":"PARTIAL"}
+  ],
+  "admin_routes": [{"path":"/","status":"PARTIAL"},{"path":"/login","status":"PARTIAL"},{"path":"/hotels","status":"PARTIAL"},{"path":"/rooms","status":"PARTIAL"},{"path":"/reservations","status":"PARTIAL"},{"path":"/inventory","status":"PARTIAL"},{"path":"/housekeeping","status":"PARTIAL"},{"path":"/payments","status":"PARTIAL"},{"path":"/finance","status":"PARTIAL"},{"path":"/reports","status":"PARTIAL"},{"path":"/settings","status":"PARTIAL"}]
+}
