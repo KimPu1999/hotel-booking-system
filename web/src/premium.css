@@ -1,0 +1,355 @@
+:root {
+  --lx-gold: #b88139;
+  --lx-soft-gold: #d4af73;
+  --lx-cream: #fbf5ec;
+  --lx-brown: #493322;
+  --lx-muted: #80766d;
+  --lx-white: #fffdf9;
+}
+
+.site {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.header {
+  height: 76px;
+  padding-inline: clamp(18px, 5vw, 76px);
+  gap: clamp(18px, 3vw, 42px);
+  backdrop-filter: blur(18px);
+  background: color-mix(in srgb, var(--lx-cream) 90%, transparent);
+}
+
+.dark .header {
+  background: color-mix(in srgb, #141414 90%, transparent);
+  border-bottom-color: #ffffff18;
+}
+
+.public-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  flex: 1;
+}
+
+.public-nav a {
+  position: relative;
+  white-space: nowrap;
+  font-size: 13px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.public-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -7px;
+  height: 1px;
+  background: var(--lx-gold);
+  transition: right 180ms ease;
+}
+
+.public-nav a:hover::after,
+.public-nav a.active::after {
+  right: 0;
+}
+
+.header-actions {
+  flex: 0 0 auto;
+}
+
+.header-actions select,
+.header-actions button,
+.header-actions .register-link {
+  min-height: 34px;
+  border: 1px solid currentColor;
+  border-color: #49332230;
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dark .header-actions select,
+.dark .header-actions button,
+.dark .header-actions .register-link {
+  border-color: #ffffff30;
+}
+
+.header-actions .register-link {
+  background: var(--lx-gold);
+  border-color: var(--lx-gold);
+  color: #fff;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: min(720px, calc(100vh - 76px));
+  background: radial-gradient(circle at 12% 20%, #d4af7330, transparent 33%);
+}
+
+.hero-copy h1 {
+  letter-spacing: -1px;
+}
+
+.hero-image {
+  min-height: 560px;
+  box-shadow: 22px 22px 0 #d4af7338;
+}
+
+.search-card {
+  border-radius: 8px;
+  box-shadow: 0 22px 52px #4933221c;
+}
+
+.search-card strong {
+  font: 500 21px 'Playfair Display';
+}
+
+.search-fields input,
+.search-fields select,
+.auth-form input,
+.header-actions select {
+  border-radius: 3px;
+  outline-color: var(--lx-gold);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+
+.section-heading h2 {
+  letter-spacing: -0.6px;
+}
+
+.section-link,
+.quote-link {
+  color: var(--lx-gold);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 28px;
+}
+
+.detail-facts span {
+  border: 1px solid #49332224;
+  border-radius: 999px;
+  padding: 7px 11px;
+  color: var(--lx-muted);
+  font-size: 12px;
+}
+
+.dark .detail-facts span {
+  border-color: #ffffff2b;
+  color: #f7efe5bb;
+}
+
+.experience-strip {
+  display: grid;
+  grid-template-columns: minmax(220px, .8fr) 1.2fr;
+  gap: clamp(30px, 7vw, 100px);
+  background: #f4eadc;
+}
+
+.dark .experience-strip {
+  background: #1b1b1b;
+}
+
+.experience-strip h2 {
+  max-width: 360px;
+  font-size: clamp(34px, 4vw, 52px);
+  margin: 10px 0 0;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.experience-grid article {
+  border-top: 1px solid #49332240;
+  padding-top: 16px;
+}
+
+.dark .experience-grid article {
+  border-color: #ffffff30;
+}
+
+.experience-grid span {
+  color: var(--lx-gold);
+  font-size: 12px;
+}
+
+.experience-grid h3 {
+  font-size: 21px;
+  margin: 18px 0 10px;
+}
+
+.experience-grid p {
+  color: var(--lx-muted);
+  font-size: 14px;
+}
+
+.dark .experience-grid p {
+  color: #f7efe599;
+}
+
+.hotel-card {
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.hotel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px #49332218;
+}
+
+.hotel-photo {
+  height: 250px;
+  background: linear-gradient(135deg, #d4af73, #493322);
+}
+
+.quote {
+  border-radius: 8px;
+  box-shadow: 16px 16px 0 #d4af7330;
+}
+
+.dark .search-card,
+.dark .hotel-card,
+.dark .state,
+.dark .auth-form {
+  background: #1f1f1f;
+  color: #f7efe5;
+  border-color: #ffffff16;
+}
+
+.dark .search-fields input,
+.dark .search-fields select,
+.dark .auth-form input {
+  background: #141414;
+  color: #f7efe5;
+  border-color: #ffffff25;
+}
+
+.dark .hotel-info p:not(.eyebrow),
+.dark .muted,
+.dark footer small {
+  color: #f7efe599;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 1020px) {
+  .mobile-menu-toggle {
+    display: block;
+    order: 2;
+  }
+
+  .public-nav {
+    display: none;
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: calc(100% + 8px);
+    padding: 16px;
+    border: 1px solid #49332218;
+    border-radius: 8px;
+    background: var(--lx-white);
+    box-shadow: 0 18px 42px #49332224;
+    z-index: 8;
+  }
+
+  .dark .public-nav {
+    background: #1f1f1f;
+    border-color: #ffffff1c;
+  }
+
+  .public-nav.open {
+    display: grid;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .desktop-account-link,
+  .header-actions .register-link,
+  .header-actions select[aria-label='Currency'] {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    height: 68px;
+    padding-inline: 16px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .header-actions .text-link {
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-actions select[aria-label='Theme'] {
+    max-width: 40px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 50px;
+  }
+
+  .hero-image {
+    min-height: 300px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-link {
+    display: inline-block;
+    margin-top: 12px;
+  }
+
+  .experience-strip,
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+}

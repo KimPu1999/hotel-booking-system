@@ -1,1 +1,1 @@
-{"version":1,"defects":[],"times":{"Tests\\Unit\\BootstrapSmokeTest::test_application_boots":0.017,"Tests\\Unit\\PasswordPolicyTest::test_valid_boundaries_and_confirmation":0.022,"Tests\\Unit\\PasswordPolicyTest::test_complexity_requirements_are_enforced":0.005}}
+{"version":1,"defects":[],"times":{"Tests\\Unit\\BootstrapSmokeTest::test_application_boots":0.021,"Tests\\Unit\\PasswordPolicyTest::test_valid_boundaries_and_confirmation":0.027,"Tests\\Unit\\PasswordPolicyTest::test_complexity_requirements_are_enforced":0.002}}

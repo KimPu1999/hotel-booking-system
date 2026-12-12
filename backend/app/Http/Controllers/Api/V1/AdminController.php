@@ -29,7 +29,7 @@ class AdminController extends Controller
         $workspaces = [['id' => 'platform', 'type' => 'platform', 'name' => 'LUXORA Platform']];
         foreach ($organizations as $organization) $workspaces[] = ['id' => $organization->id, 'type' => 'organization', 'name' => $organization->name];
         foreach ($hotels as $hotel) $workspaces[] = ['id' => $hotel->id, 'type' => 'hotel', 'name' => $hotel->name, 'organization_id' => $hotel->organization_id];
-        return $this->ok('Administrator bootstrap loaded', ['user' => $user->only(['id', 'name', 'email', 'platform_role', 'status']), 'authentication_stage' => $user->mfa_enabled_at ? 'authenticated' : 'mfa_enrollment_required', 'mfa_enabled' => (bool) $user->mfa_enabled_at, 'permissions' => Access::permissions($user), 'workspaces' => $workspaces, 'organizations' => $organizations, 'hotels' => $hotels]);
+        return $this->ok('Administrator bootstrap loaded', ['user' => $user->only(['id', 'name', 'email', 'platform_role', 'status']), 'roles' => Access::roles($user), 'authentication_stage' => $user->mfa_enabled_at ? 'authenticated' : 'mfa_enrollment_required', 'mfa_enabled' => (bool) $user->mfa_enabled_at, 'permissions' => Access::permissions($user), 'workspaces' => $workspaces, 'organizations' => $organizations, 'hotels' => $hotels]);
     }
 
     public function dashboard(Request $request): JsonResponse
@@ -37,7 +37,10 @@ class AdminController extends Controller
         $user = $request->user();
         $hotels = Access::hotels($user);
         $hotelIds = $hotels->pluck('id');
-        return $this->ok('Dashboard context loaded', ['role' => $user->platform_role, 'organizations' => Access::organizations($user)->count(), 'hotels' => $hotels->count(), 'permissions' => Access::permissions($user), 'reservations' => DB::table('reservations')->whereIn('hotel_id', $hotelIds)->count()]);
+        $reservations = DB::table('reservations')->whereIn('hotel_id', $hotelIds);
+        $customers = DB::table('users')->where('platform_role', 'customer');
+        if (! Access::isPlatformAdmin($user)) $customers->whereIn('id', (clone $reservations)->pluck('customer_id')->filter()->unique());
+        return $this->ok('Dashboard context loaded', ['role' => $user->platform_role, 'organizations' => Access::organizations($user)->count(), 'hotels' => $hotels->count(), 'customers' => $customers->count(), 'reservations' => (clone $reservations)->count(), 'pending_approvals' => DB::table('hotels')->whereIn('id', $hotelIds)->where('approval_status', 'pending')->count(), 'system_health' => ['database' => 'healthy', 'redis' => 'unavailable'], 'recent_activity' => DB::table('audit_logs')->where('actor_id', $user->id)->latest()->limit(5)->get(['action', 'resource_type', 'created_at'])]);
     }
 
     private function scopedAdministratorQuery(Request $request)

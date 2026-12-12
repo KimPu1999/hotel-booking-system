@@ -61,6 +61,97 @@ body {
   margin-top: 14px;
 }
 
+.sidebar-footer {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding: 16px 8px 2px;
+  border-top: 1px solid #ffffff24;
+  color: #e8ded2;
+}
+
+.sidebar-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.account-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: var(--lx-gold);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.account-copy strong,
+.account-copy small,
+.sidebar-workspace {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-copy strong {
+  color: #fff;
+  font-size: 13px;
+}
+
+.account-copy small,
+.sidebar-workspace,
+.sidebar-copyright {
+  font-size: 11px;
+}
+
+.sidebar-workspace {
+  margin: 10px 0;
+  color: var(--lx-gold-2);
+}
+
+.sidebar-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+
+.sidebar-footer-actions a,
+.sidebar-footer-actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #e8ded2;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.sidebar-footer-actions a:hover,
+.sidebar-footer-actions button:hover {
+  color: #fff;
+}
+
+.sidebar-footer-actions span {
+  color: #e8ded299;
+}
+
+.sidebar-copyright {
+  display: block;
+  margin-top: 12px;
+  color: #e8ded299;
+}
+
 .main {
   height: 100%;
   min-height: 0;

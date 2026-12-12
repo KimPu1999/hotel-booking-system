@@ -49,6 +49,42 @@ final class AdminAccess
         return self::isPlatformAdmin($user) || in_array($permission, self::permissions($user), true);
     }
 
+    public static function roles(object $user): array
+    {
+        $roles = DB::table('platform_role_assignments as a')
+            ->join('roles as r', 'r.id', '=', 'a.role_id')
+            ->where('a.user_id', $user->id)
+            ->get(['r.name', 'r.scope'])
+            ->map(fn ($role) => ['name' => $role->name, 'scope' => $role->scope, 'workspace' => 'platform'])
+            ->all();
+
+        $roles = array_merge($roles, DB::table('organization_memberships as m')
+            ->join('membership_role_assignments as a', 'a.organization_membership_id', '=', 'm.id')
+            ->join('roles as r', 'r.id', '=', 'a.role_id')
+            ->join('organizations as o', 'o.id', '=', 'm.organization_id')
+            ->where('m.user_id', $user->id)
+            ->get(['r.name', 'r.scope', 'o.name as workspace'])
+            ->map(fn ($role) => ['name' => $role->name, 'scope' => $role->scope, 'workspace' => $role->workspace])
+            ->all());
+
+        $roles = array_merge($roles, DB::table('hotel_memberships as m')
+            ->join('membership_role_assignments as a', 'a.hotel_membership_id', '=', 'm.id')
+            ->join('roles as r', 'r.id', '=', 'a.role_id')
+            ->join('hotels as h', 'h.id', '=', 'm.hotel_id')
+            ->where('m.user_id', $user->id)
+            ->get(['r.name', 'r.scope', 'h.name as workspace'])
+            ->map(fn ($role) => ['name' => $role->name, 'scope' => $role->scope, 'workspace' => $role->workspace])
+            ->all());
+
+        if (self::isPlatformAdmin($user)) {
+            array_unshift($roles, ['name' => $user->platform_role, 'scope' => 'platform', 'workspace' => 'platform']);
+        } elseif (! $roles && ($user->platform_role ?? 'customer') !== 'customer') {
+            $roles[] = ['name' => $user->platform_role, 'scope' => 'platform', 'workspace' => 'platform'];
+        }
+
+        return collect($roles)->unique(fn (array $role) => implode('|', $role))->values()->all();
+    }
+
     public static function organizations(object $user)
     {
         $query = DB::table('organizations')->whereNull('deleted_at');

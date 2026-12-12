@@ -1,7 +1,8 @@
-.PHONY: setup doctor migrate seed-demo status backend admin website logs test build verify
+.PHONY: setup doctor migrate seed-demo status backend frontend admin website logs test build verify
 
 setup:
 	cd backend && composer install --no-interaction --prefer-dist
+	cd frontend && npm ci
 	cd admin && npm ci
 	cd web && npm ci
 
@@ -24,6 +25,9 @@ backend:
 admin:
 	cd admin && npm run dev -- --host 127.0.0.1 --port 5173
 
+frontend:
+	cd frontend && npm run dev -- --host 127.0.0.1 --port 5173
+
 website:
 	cd web && npm run dev -- --host 127.0.0.1 --port 3000
 
@@ -36,6 +40,7 @@ test:
 	cd web && npm test -- --run
 
 build:
+	cd frontend && npm run build
 	cd admin && npm run build
 	cd web && npm run build
 
