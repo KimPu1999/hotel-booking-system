@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\V1\OwnerController;
 use App\Http\Controllers\Api\V1\ManagerController;
 use App\Http\Controllers\Api\V1\FrontDeskController;
 use App\Http\Controllers\Api\V1\OperationsController;
+use App\Http\Controllers\Api\V1\HrController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -147,6 +148,16 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/operations', [OperationsController::class, 'maintenanceDashboard'])->middleware('admin.permission:maintenance.dashboard.view');
         Route::get('/requests', [OperationsController::class, 'maintenance'])->middleware('admin.permission:maintenance.requests.view');
         Route::post('/requests', [OperationsController::class, 'createMaintenance'])->middleware('admin.permission:maintenance.requests.create');
+    });
+    Route::prefix('admin/hr')->middleware(['web', 'auth', 'hr.access'])->group(function (): void {
+        Route::get('/context', [HrController::class, 'context']);
+        Route::get('/dashboard', [HrController::class, 'dashboard'])->middleware('admin.permission:hr.dashboard.view');
+        Route::get('/employees', [HrController::class, 'employees'])->middleware('admin.permission:hr.employees.view');
+        Route::get('/departments', [HrController::class, 'departments'])->middleware('admin.permission:hr.departments.manage');
+        Route::get('/attendance', [HrController::class, 'attendance'])->middleware('admin.permission:hr.attendance.view');
+        Route::get('/leave-requests', [HrController::class, 'leave'])->middleware('admin.permission:hr.leave.view');
+        Route::get('/payroll', [HrController::class, 'payroll'])->middleware('admin.permission:hr.payroll.view');
+        Route::get('/audit-logs', [HrController::class, 'auditLogs'])->middleware('admin.permission:hr.reports.view');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });

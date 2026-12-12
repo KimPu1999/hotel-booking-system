@@ -1,0 +1,8 @@
+{
+  "phase": 7,
+  "status": "no-go",
+  "implemented": ["hr-access", "hr-context", "hr-dashboard", "employee-directory", "departments", "attendance", "leave", "payroll-run-foundation", "hr-navigation"],
+  "verified": ["php-lint", "composer-validate", "hr-route-registration", "backend-bootstrap-phpunit", "admin-typecheck", "admin-eslint", "admin-vitest", "admin-build"],
+  "blocked": ["postgresql", "redis", "authenticated-hr-tests", "payroll-accounting-reconciliation", "browser-evidence", "mobile-integration", "recruitment-contracts-confidential-workflows"],
+  "reason": "Required infrastructure and several HR/payroll/accounting workflow services are unavailable in the inspected repository/runtime."
+}
