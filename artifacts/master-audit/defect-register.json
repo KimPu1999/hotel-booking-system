@@ -1,0 +1,7 @@
+[
+  {"id":"P0-DB-001","severity":"P0","issue":"PostgreSQL runtime unavailable in agent environment","status":"BLOCKED"},
+  {"id":"P0-REDIS-001","severity":"P0","issue":"Redis runtime unavailable in agent environment","status":"BLOCKED"},
+  {"id":"P0-AUTH-001","severity":"P0","issue":"Live administrator authentication cannot be verified","status":"UNVERIFIED"},
+  {"id":"P1-MOBILE-001","severity":"P1","issue":"Flutter SDK unavailable","status":"BLOCKED"},
+  {"id":"P2-PHP-001","severity":"P2","issue":"PHP 8.5 PDO MySQL deprecation notices","status":"OPEN"}
+]

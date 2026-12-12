@@ -1,0 +1,20 @@
+{
+  "project": "LUXORA Hotel Booking System",
+  "verified_at": "2026-12-12",
+  "decision": "NO-GO",
+  "checks": {
+    "laravel_bootstrap": "PASS",
+    "php_lint": "PASS",
+    "phpunit": "PASS_3_TESTS_13_ASSERTIONS",
+    "api_static_audit": "PASS",
+    "admin_typecheck_test_build": "PASS",
+    "website_typecheck_test_build": "PASS",
+    "postgresql": "BLOCKED",
+    "redis": "BLOCKED",
+    "csrf_login_mfa_browser": "UNVERIFIED",
+    "flutter": "BLOCKED",
+    "production": "NO-GO"
+  },
+  "destructive_commands": [],
+  "evidence_policy": "No live success, screenshot, database, financial or device result is fabricated."
+}
