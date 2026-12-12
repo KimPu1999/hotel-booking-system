@@ -1,0 +1,9 @@
+{
+  "phase": "admin-11-system-settings-security-monitoring",
+  "verified_at": "2026-12-12",
+  "decision": "NO-GO",
+  "passed": ["php-lint", "composer-validate", "system-route-list-6", "artisan-version", "phpunit-1-test", "admin-typecheck", "admin-eslint", "admin-vitest-1-test", "admin-production-build", "git-diff-check"],
+  "blocked": ["postgresql-live-probe", "redis-live-probe", "migration-status", "optimize-clear"],
+  "unverified": ["queue-worker", "scheduler-heartbeat", "websocket", "monitoring-collectors", "backup-restore", "flutter", "browser-responsive", "provider-tests", "failure-simulation"],
+  "unsafe_operations_run": false
+}

@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\V1\HrController;
 use App\Http\Controllers\Api\V1\FinanceController;
 use App\Http\Controllers\Api\V1\EngagementController;
 use App\Http\Controllers\Api\V1\AccessControlController;
+use App\Http\Controllers\Api\V1\SystemController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -195,6 +196,14 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/memberships', [AccessControlController::class, 'memberships'])->middleware('admin.permission:access.memberships.view');
         Route::post('/permission-simulator/evaluate', [AccessControlController::class, 'simulator'])->middleware('admin.permission:access.simulator.evaluate');
         Route::get('/audit-logs', [AccessControlController::class, 'auditLogs'])->middleware('admin.permission:access.audit.view');
+    });
+    Route::prefix('admin/system')->middleware(['web', 'auth', 'system.access'])->group(function (): void {
+        Route::get('/overview', [SystemController::class, 'overview'])->middleware('admin.permission:system.overview.view');
+        Route::get('/health', [SystemController::class, 'health'])->middleware('admin.permission:system.monitoring.view');
+        Route::get('/readiness', [SystemController::class, 'readiness'])->middleware('admin.permission:system.readiness.view');
+        Route::get('/settings', [SystemController::class, 'settings'])->middleware('admin.permission:system.settings.view');
+        Route::get('/integrations', [SystemController::class, 'integrations'])->middleware('admin.permission:system.integrations.view');
+        Route::get('/production-readiness', [SystemController::class, 'productionReadiness'])->middleware('admin.permission:system.readiness.view');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });

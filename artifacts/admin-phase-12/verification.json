@@ -1,0 +1,31 @@
+{
+  "project": "LUXORA Hotel Booking System",
+  "phase": "Admin Phase 12",
+  "verified_at": "2026-12-12T00:00:00+06:30",
+  "commit": "329985da202064258cf421a7ab574d49d41c2c43",
+  "decision": "NO-GO",
+  "checks": {
+    "backend": {"status": "PASS_WITH_LIMITS", "phpunit_tests": 1, "phpunit_passed": 1, "assertions": 1, "laravel": "11.44.7"},
+    "admin": {"status": "PASS", "tests": 1, "build": "PASS", "typecheck": "PASS", "lint": "PASS"},
+    "website": {"status": "PASS", "tests": 1, "build": "PASS", "typecheck": "PASS", "lint": "NOT_AVAILABLE"},
+    "postgresql": {"status": "BLOCKED", "reason": "Configured 127.0.0.1:5433 unavailable/operation not permitted"},
+    "redis": {"status": "BLOCKED", "reason": "Configured 127.0.0.1:6379 unavailable/operation not permitted"},
+    "http_api": {"status": "BLOCKED", "reason": "127.0.0.1:8000 connection refused; server not running"},
+    "websocket": {"status": "BLOCKED", "reason": "127.0.0.1:8080 not listening"},
+    "flutter": {"status": "BLOCKED", "reason": "Flutter CLI unavailable"},
+    "browser": {"status": "UNVERIFIED", "reason": "No browser/device session"},
+    "security_audit": {"status": "BLOCKED", "reason": "npm registry DNS ENOTFOUND"},
+    "backup_restore": {"status": "UNVERIFIED"},
+    "payment_finance_concurrency": {"status": "BLOCKED", "reason": "Requires live DB/services and test data"}
+  },
+  "independent_decisions": {
+    "laravel_source_bootstrap": "GO",
+    "react_admin_local_build": "GO",
+    "public_web_local_build": "GO",
+    "runtime_platform": "BLOCKED",
+    "mobile": "BLOCKED",
+    "production_launch": "NO-GO"
+  },
+  "destructive_commands_executed": [],
+  "evidence_note": "Only executed results are recorded; no screenshots, device builds, runtime success, or security pass is fabricated."
+}
