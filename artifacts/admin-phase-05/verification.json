@@ -1,0 +1,8 @@
+{
+  "phase": 5,
+  "status": "no-go",
+  "implemented": ["receptionist-access", "frontdesk-context", "frontdesk-dashboard", "reservation-read", "arrival-departure-read", "availability-read", "room-status-read", "guest-search", "frontdesk-navigation"],
+  "verified": ["php-lint", "composer-validate", "route-registration", "admin-typecheck", "admin-eslint", "admin-vitest", "admin-build", "backend-bootstrap-phpunit"],
+  "blocked": ["postgresql", "redis", "authenticated-receptionist-tests", "concurrency-tests", "browser-evidence", "stay-folio-cashier-checkin-checkout"],
+  "reason": "Required infrastructure and canonical stay/folio/cashier tables/services are unavailable in the inspected runtime/repository."
+}

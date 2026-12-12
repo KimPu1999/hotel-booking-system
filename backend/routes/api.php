@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\AdminController;
 use App\Http\Controllers\Api\V1\PlatformController;
 use App\Http\Controllers\Api\V1\OwnerController;
 use App\Http\Controllers\Api\V1\ManagerController;
+use App\Http\Controllers\Api\V1\FrontDeskController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -117,6 +118,18 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/departures', [ManagerController::class, 'reservations'])->middleware('admin.permission:front_desk.view');
         Route::get('/maintenance', [ManagerController::class, 'maintenance'])->middleware('admin.permission:maintenance.view');
         Route::get('/audit-logs', [ManagerController::class, 'auditLogs'])->middleware('admin.permission:hotel.audit_logs.view');
+    });
+    Route::prefix('admin/front-desk')->middleware(['web', 'auth', 'frontdesk.access'])->group(function (): void {
+        Route::get('/context', [FrontDeskController::class, 'context']);
+        Route::get('/dashboard', [FrontDeskController::class, 'dashboard'])->middleware('admin.permission:front_desk.dashboard.view');
+        Route::get('/operations', [FrontDeskController::class, 'dashboard'])->middleware('admin.permission:front_desk.operations.view');
+        Route::get('/reservations', [FrontDeskController::class, 'reservations'])->middleware('admin.permission:reservations.view');
+        Route::get('/arrivals', [FrontDeskController::class, 'arrivals'])->middleware('admin.permission:front_desk.operations.view');
+        Route::get('/departures', [FrontDeskController::class, 'departures'])->middleware('admin.permission:front_desk.operations.view');
+        Route::get('/availability', [FrontDeskController::class, 'availability'])->middleware('admin.permission:rooms.availability.view');
+        Route::get('/room-status', [FrontDeskController::class, 'roomStatus'])->middleware('admin.permission:rooms.status.view');
+        Route::get('/guests', [FrontDeskController::class, 'guests'])->middleware('admin.permission:guests.view');
+        Route::get('/audit-logs', [FrontDeskController::class, 'auditLogs'])->middleware('admin.permission:hotel.audit_logs.view');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });
