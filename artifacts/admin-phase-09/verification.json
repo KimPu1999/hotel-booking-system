@@ -1,0 +1,10 @@
+{
+  "phase": "admin-09-marketing-crm-support",
+  "verified_at": "2026-12-12",
+  "decision": "NO-GO",
+  "passed": ["php-lint", "marketing-route-list-5", "support-route-list-2", "admin-typecheck", "admin-eslint", "admin-vitest-1-test", "admin-production-build", "git-diff-check"],
+  "blocked": ["postgresql-live-api", "redis-cache", "authenticated-tenant-tests", "browser-evidence"],
+  "unverified": ["flutter-tests", "websocket-live-chat", "provider-webhooks", "campaign-delivery", "concurrency-tests", "finance-reconciliation"],
+  "real_customer_contact": false,
+  "real_advertising_purchase": false
+}

@@ -19,6 +19,7 @@ use App\Http\Controllers\Api\V1\FrontDeskController;
 use App\Http\Controllers\Api\V1\OperationsController;
 use App\Http\Controllers\Api\V1\HrController;
 use App\Http\Controllers\Api\V1\FinanceController;
+use App\Http\Controllers\Api\V1\EngagementController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -169,6 +170,17 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/profit-loss', [FinanceController::class, 'profitLoss'])->middleware('admin.permission:finance.statements.view');
         Route::get('/periods', [FinanceController::class, 'periods'])->middleware('admin.permission:finance.periods.close');
         Route::get('/reconciliation', [FinanceController::class, 'reconciliation'])->middleware('admin.permission:finance.audit.view');
+    });
+    Route::prefix('admin/marketing')->middleware(['web', 'auth', 'engagement.access'])->group(function (): void {
+        Route::get('/context', [EngagementController::class, 'context']);
+        Route::get('/dashboard', [EngagementController::class, 'marketingDashboard'])->middleware('admin.permission:marketing.dashboard.view');
+        Route::get('/customers', [EngagementController::class, 'customers'])->middleware('admin.permission:marketing.customers.view');
+        Route::get('/campaigns', [EngagementController::class, 'campaigns'])->middleware('admin.permission:marketing.campaigns.view');
+        Route::get('/loyalty', [EngagementController::class, 'loyaltyDashboard'])->middleware('admin.permission:marketing.loyalty.view');
+    });
+    Route::prefix('admin/support')->middleware(['web', 'auth', 'engagement.access'])->group(function (): void {
+        Route::get('/dashboard', [EngagementController::class, 'supportDashboard'])->middleware('admin.permission:support.dashboard.view');
+        Route::get('/tickets', [EngagementController::class, 'tickets'])->middleware('admin.permission:support.tickets.view');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });
