@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\MarketingController;
 use App\Http\Controllers\Api\V1\CommunicationController;
 use App\Http\Controllers\Api\V1\AdminController;
 use App\Http\Controllers\Api\V1\PlatformController;
+use App\Http\Controllers\Api\V1\OwnerController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -84,6 +85,22 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/subscription-plans', [PlatformController::class, 'subscriptionPlans'])->middleware('admin.permission:platform.subscriptions.view');
         Route::post('/subscription-plans', [PlatformController::class, 'createSubscriptionPlan'])->middleware('admin.permission:platform.subscriptions.manage');
         Route::get('/system/overview', [PlatformController::class, 'systemOverview'])->middleware('admin.permission:platform.system.view');
+    });
+    Route::prefix('admin/owner')->middleware(['web', 'auth', 'owner.access'])->group(function (): void {
+        Route::get('/context', [OwnerController::class, 'context']);
+        Route::get('/dashboard', [OwnerController::class, 'dashboard'])->middleware('admin.permission:organization.view');
+        Route::get('/organization', [OwnerController::class, 'organization'])->middleware('admin.permission:organization.view');
+        Route::patch('/organization', [OwnerController::class, 'updateOrganization'])->middleware('admin.permission:organization.update');
+        Route::get('/legal-entities', [OwnerController::class, 'legalEntities'])->middleware('admin.permission:accounting.reports.view');
+        Route::post('/legal-entities', [OwnerController::class, 'createLegalEntity'])->middleware('admin.permission:accounting.reports.view');
+        Route::get('/hotels', [OwnerController::class, 'hotels'])->middleware('admin.permission:hotels.view');
+        Route::post('/hotels', [OwnerController::class, 'createHotel'])->middleware('admin.permission:hotels.create');
+        Route::get('/inventory', [OwnerController::class, 'inventory'])->middleware('admin.permission:inventory.view');
+        Route::get('/reservations', [OwnerController::class, 'reservations'])->middleware('admin.permission:reservations.view');
+        Route::get('/analytics', [OwnerController::class, 'analytics'])->middleware('admin.permission:accounting.reports.view');
+        Route::get('/subscription', [OwnerController::class, 'subscription'])->middleware('admin.permission:subscription.view');
+        Route::get('/audit-logs', [OwnerController::class, 'auditLogs'])->middleware('admin.permission:organization.audit_logs.view');
+        Route::get('/settings', [OwnerController::class, 'settings'])->middleware('admin.permission:organization.view');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });
