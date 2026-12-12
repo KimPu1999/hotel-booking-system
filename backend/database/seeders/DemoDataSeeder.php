@@ -49,7 +49,7 @@ final class DemoDataSeeder extends Seeder
             $slug = 'luxora-demo-group-'.$orgIndex;
             $existing = DB::table('organizations')->where('slug', $slug)->first();
             $orgId = $existing->id ?? (string) Str::uuid();
-            DB::table('organizations')->updateOrInsert(['slug' => $slug], ['id' => $orgId, 'name' => 'LUXORA Demo Hospitality Group '.$orgIndex, 'currency' => 'MMK', 'timezone' => 'Asia/Yangon', 'updated_at' => now(), 'created_at' => $existing->created_at ?? now()]);
+            DB::table('organizations')->updateOrInsert(['slug' => $slug], ['id' => $orgId, 'name' => 'LUXORA Demo Hospitality Group '.$orgIndex, 'currency' => 'MMK', 'timezone' => 'Asia/Yangon', 'status' => 'active', 'activated_at' => now(), 'updated_at' => now(), 'created_at' => $existing->created_at ?? now()]);
             $orgIds[] = $orgId;
         }
 
@@ -57,12 +57,13 @@ final class DemoDataSeeder extends Seeder
         $cities = array_keys($destinationIds);
         $hotelIds = [];
         $roomTypes = [];
+        $platformAdminId = DB::table('users')->whereIn('platform_role', ['super_admin', 'platform_admin'])->value('id');
         foreach ($hotelNames as $hotelIndex => $hotelName) {
             $orgId = $orgIds[intdiv($hotelIndex, 2)];
             $slug = Str::slug($hotelName);
             $existing = DB::table('hotels')->where('organization_id', $orgId)->where('slug', $slug)->first();
             $hotelId = $existing->id ?? (string) Str::uuid();
-            DB::table('hotels')->updateOrInsert(['organization_id' => $orgId, 'slug' => $slug], ['id' => $hotelId, 'name' => $hotelName.' (Demo)', 'timezone' => 'Asia/Yangon', 'currency' => 'MMK', 'short_description' => 'Synthetic LUXORA property for local workflow testing.', 'description' => 'This fictional property is clearly marked as demo data.', 'address' => ($hotelIndex + 1).' Demo Avenue', 'city' => $cities[$hotelIndex], 'country_code' => 'MM', 'star_classification' => '5', 'publication_status' => 'published', 'published_at' => now(), 'operational_status' => 'active', 'updated_at' => now(), 'created_at' => $existing->created_at ?? now()]);
+            DB::table('hotels')->updateOrInsert(['organization_id' => $orgId, 'slug' => $slug], ['id' => $hotelId, 'name' => $hotelName.' (Demo)', 'timezone' => 'Asia/Yangon', 'currency' => 'MMK', 'short_description' => 'Synthetic LUXORA property for local workflow testing.', 'description' => 'This fictional property is clearly marked as demo data.', 'address' => ($hotelIndex + 1).' Demo Avenue', 'city' => $cities[$hotelIndex], 'country_code' => 'MM', 'star_classification' => '5', 'publication_status' => 'published', 'published_at' => now(), 'operational_status' => 'active', 'booking_status' => 'open', 'approval_status' => 'approved', 'approved_at' => now(), 'approved_by' => $platformAdminId, 'updated_at' => now(), 'created_at' => $existing->created_at ?? now()]);
             $hotelIds[] = $hotelId;
             foreach ($amenityIds as $amenityId) DB::table('hotel_amenities')->insertOrIgnore(['hotel_id' => $hotelId, 'amenity_id' => $amenityId]);
 

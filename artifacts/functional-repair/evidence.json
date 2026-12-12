@@ -1,0 +1,13 @@
+{
+  "verified_at": "2026-12-12",
+  "active_organizations": 3,
+  "pending_hotels": 0,
+  "approved_open_hotels": 6,
+  "public_hotels_http": 200,
+  "availability_search_http": 200,
+  "customer_build_typecheck_tests": "pass",
+  "admin_build_typecheck_lint_tests": "pass",
+  "browser": "not_run",
+  "redis": "blocked",
+  "release_decision": "no-go"
+}
