@@ -1,0 +1,14 @@
+{
+  "verified_at": "2026-12-12",
+  "backend_routes": "PASS",
+  "admin_typecheck": "PASS",
+  "admin_lint": "PASS",
+  "admin_tests": "PASS_1_TEST",
+  "admin_build": "PASS",
+  "local_qr_generation": "PASS",
+  "csrf": "HTTP_204",
+  "migrations": "PASS_01_TO_23",
+  "browser_e2e": "UNVERIFIED_BROWSER_TOOL_UNAVAILABLE",
+  "redis": "BLOCKED_CONNECTION_REFUSED",
+  "destructive_commands": []
+}

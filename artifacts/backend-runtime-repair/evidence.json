@@ -1,0 +1,14 @@
+{
+  "verified_at": "2026-12-12",
+  "laravel": "11.44.7",
+  "php": "8.5.6",
+  "database": "PASS",
+  "migrations": "PASS_01_TO_23",
+  "health": "HTTP_200",
+  "csrf": "HTTP_204",
+  "json_response": "PASS",
+  "redis": "BLOCKED_CONNECTION_REFUSED",
+  "admin_accounts": "2_ACTIVE_SUPER_ADMINS_MFA_NOT_ENROLLED",
+  "admin_client": "TYPECHECK_TEST_BUILD_PASS",
+  "destructive_commands": []
+}
