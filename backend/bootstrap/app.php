@@ -14,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
-        $middleware->alias(['request.id' => App\Http\Middleware\RequestId::class]);
+        $middleware->alias(['request.id' => App\Http\Middleware\RequestId::class, 'admin.access' => App\Http\Middleware\AdminAccess::class, 'admin.permission' => App\Http\Middleware\AdminPermission::class]);
         $middleware->append(App\Http\Middleware\RequestId::class);
         $middleware->redirectGuestsTo(fn (Request $request) =>
             $request->is('api/*') ? null : route('login'));

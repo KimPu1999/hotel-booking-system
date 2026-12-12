@@ -1,0 +1,26 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class AdminFoundationSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $roles = [
+            ['name' => 'Platform Super Admin', 'scope' => 'platform'], ['name' => 'Organization Admin', 'scope' => 'organization'], ['name' => 'Hotel Owner', 'scope' => 'hotel'], ['name' => 'Hotel Manager', 'scope' => 'hotel'], ['name' => 'Reservation Manager', 'scope' => 'hotel'], ['name' => 'Receptionist', 'scope' => 'hotel'], ['name' => 'Finance Manager', 'scope' => 'organization'], ['name' => 'Accountant', 'scope' => 'organization'], ['name' => 'HR Manager', 'scope' => 'organization'], ['name' => 'Housekeeping Manager', 'scope' => 'hotel'], ['name' => 'Maintenance Manager', 'scope' => 'hotel'], ['name' => 'Marketing Manager', 'scope' => 'organization'], ['name' => 'Support Agent', 'scope' => 'organization'], ['name' => 'Auditor', 'scope' => 'organization'], ['name' => 'Staff', 'scope' => 'hotel'],
+        ];
+        $permissions = ['dashboard.view','users.view','users.invite','users.manage','users.update','users.suspend','users.revoke_sessions','roles.view','roles.create','roles.update','roles.assign','roles.manage','permissions.view','permissions.manage','organizations.view','organizations.manage','hotels.view','hotels.create','hotels.update','hotels.manage','hotels.publish','rooms.view','rooms.create','rooms.update','reservations.view','reservations.create','reservations.update','reservations.cancel','front_desk.check_in','front_desk.check_out','payments.view','payments.record','refunds.request','refunds.approve','accounting.view','accounting.post','accounting.reverse','employees.view','employees.manage','payroll.prepare','payroll.approve','security.view','security.manage','audit_logs.view'];
+
+        foreach ($roles as $role) DB::table('roles')->updateOrInsert(['name' => $role['name']], $role + ['created_at' => now(), 'updated_at' => now()]);
+        foreach ($permissions as $permission) DB::table('permissions')->updateOrInsert(['name' => $permission], ['name' => $permission, 'scope' => explode('.', $permission)[0], 'created_at' => now(), 'updated_at' => now()]);
+
+        $superAdmin = DB::table('roles')->where('name', 'Platform Super Admin')->first();
+        if ($superAdmin) {
+            $permissionIds = DB::table('permissions')->pluck('id');
+            foreach ($permissionIds as $permissionId) DB::table('role_permissions')->updateOrInsert(['role_id' => $superAdmin->id, 'permission_id' => $permissionId]);
+        }
+    }
+}

@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\CustomerExperienceController;
 use App\Http\Controllers\Api\V1\MarketingController;
 use App\Http\Controllers\Api\V1\CommunicationController;
+use App\Http\Controllers\Api\V1\AdminController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -51,6 +52,23 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/customer/loyalty/account', [MarketingController::class, 'loyalty']); Route::post('/customer/loyalty/rewards/{id}/redeem', [MarketingController::class, 'redeemReward']);
         Route::get('/customer/notifications', [CommunicationController::class, 'notifications']); Route::get('/customer/notifications/unread', [CommunicationController::class, 'unread']); Route::post('/customer/notifications/{id}/read', [CommunicationController::class, 'read']); Route::post('/customer/notifications/read-all', [CommunicationController::class, 'readAll']); Route::post('/customer/devices', [CommunicationController::class, 'registerDevice']); Route::get('/customer/support/tickets', [CommunicationController::class, 'tickets']); Route::post('/customer/support/tickets', [CommunicationController::class, 'createTicket']); Route::get('/customer/support/tickets/{id}', [CommunicationController::class, 'ticket']); Route::post('/customer/support/tickets/{id}/messages', [CommunicationController::class, 'message']);
     });
-    Route::middleware('web')->prefix('admin/auth')->group(function (): void { Route::post('/login', [AuthController::class, 'adminLogin'])->middleware('throttle:auth'); Route::post('/logout', [AuthController::class, 'adminLogout']); Route::get('/me', [AuthController::class, 'adminMe']); });
+    Route::middleware('web')->prefix('admin/auth')->group(function (): void { Route::post('/login', [AuthController::class, 'adminLogin'])->middleware('throttle:auth'); Route::post('/logout', [AuthController::class, 'adminLogout'])->middleware('auth'); Route::post('/logout-all', [AuthController::class, 'adminLogoutAll'])->middleware('auth'); Route::get('/me', [AuthController::class, 'adminMe']); Route::post('/mfa/verify', [AuthController::class, 'adminMfaVerify'])->middleware('throttle:auth'); Route::post('/mfa/recovery', [AuthController::class, 'adminMfaRecovery'])->middleware('throttle:auth'); });
+    Route::middleware(['web', 'auth', 'admin.access'])->prefix('admin/auth/mfa')->group(function (): void { Route::post('/setup', [AuthController::class, 'adminMfaSetup']); Route::post('/confirm', [AuthController::class, 'adminMfaConfirm'])->middleware('throttle:auth'); });
+    Route::prefix('admin')->middleware(['web', 'auth', 'admin.access'])->group(function (): void {
+        Route::get('/auth/permissions', [AdminController::class, 'permissions']);
+        Route::get('/dashboard', [AdminController::class, 'dashboard'])->middleware('admin.permission:dashboard.view');
+        Route::get('/users', [AdminController::class, 'users'])->middleware('admin.permission:users.view');
+        Route::post('/users', [AdminController::class, 'createUser'])->middleware('admin.permission:users.manage');
+        Route::patch('/users/{id}', [AdminController::class, 'updateUser'])->middleware('admin.permission:users.manage');
+        Route::get('/roles', [AdminController::class, 'roles'])->middleware('admin.permission:roles.manage');
+        Route::get('/permissions', [AdminController::class, 'permissionsList'])->middleware('admin.permission:permissions.manage');
+        Route::get('/organizations', [AdminController::class, 'organizations'])->middleware('admin.permission:organizations.view');
+        Route::get('/hotels', [AdminController::class, 'hotels'])->middleware('admin.permission:hotels.view');
+        Route::get('/audit-logs', [AdminController::class, 'auditLogs'])->middleware('admin.permission:audit_logs.view');
+        Route::get('/invitations', [AdminController::class, 'invitations'])->middleware('admin.permission:users.invite');
+        Route::post('/invitations', [AdminController::class, 'createInvitation'])->middleware('admin.permission:users.invite');
+        Route::post('/invitations/{id}/revoke', [AdminController::class, 'revokeInvitation'])->middleware('admin.permission:users.invite');
+    });
+    Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });
 
