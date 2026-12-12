@@ -29,5 +29,18 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(fn (Request $request): bool => $request->is('api/*'));
+        $exceptions->render(function (\Illuminate\Database\QueryException $exception, Request $request) {
+            $previousCode = (string) ($exception->getPrevious()?->getCode() ?? $exception->getCode());
+            if (! $request->is('api/*') || ! in_array($previousCode, ['7', '08001', '08003', '08004', '08006', '08007', '08S01'], true)) {
+                return null;
+            }
+            return response()->json(['success' => false, 'message' => 'A required data service is temporarily unavailable.', 'code' => 'DEPENDENCY_UNAVAILABLE', 'errors' => [], 'request_id' => $request->attributes->get('request_id')], 503);
+        });
+        $exceptions->render(function (\Predis\Connection\ConnectionException $exception, Request $request) {
+            if (! $request->is('api/*')) {
+                return null;
+            }
+            return response()->json(['success' => false, 'message' => 'A required cache service is temporarily unavailable.', 'code' => 'DEPENDENCY_UNAVAILABLE', 'errors' => [], 'request_id' => $request->attributes->get('request_id')], 503);
+        });
     })
     ->create();
