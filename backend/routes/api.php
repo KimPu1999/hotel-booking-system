@@ -40,6 +40,7 @@ Route::prefix('v1')->group(function (): void {
     Route::post('/checkout/coupons/validate', [MarketingController::class, 'validateCoupon']);
     Route::get('/hotels/{slug}/reviews', [CustomerExperienceController::class, 'hotelReviews']);
     Route::get('/search/suggestions', [SearchController::class, 'suggestions'])->middleware('throttle:auth');
+    Route::get('/search/filters', [SearchController::class, 'filters'])->middleware('throttle:auth');
     Route::post('/search/hotels', [SearchController::class, 'hotels'])->middleware('throttle:auth');
     Route::post('/availability/search', [SearchController::class, 'hotels'])->middleware('throttle:auth');
     Route::get('/room-categories', [RoomController::class, 'categories']);

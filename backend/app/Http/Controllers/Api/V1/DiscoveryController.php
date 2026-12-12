@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class DiscoveryController extends Controller
 {
@@ -26,7 +27,9 @@ class DiscoveryController extends Controller
 
     private function hotelFields(Builder $query): Builder
     {
-        return $query->select(['h.id', 'h.slug', 'h.name', 'h.short_description', 'h.city', 'h.country_code', 'h.star_classification', 'h.property_type', 'h.cover_image_id']);
+        $fields = ['h.id', 'h.slug', 'h.name', 'h.short_description', 'h.city', 'h.country_code', 'h.star_classification', 'h.cover_image_id'];
+        if (Schema::hasColumn('hotels', 'property_type')) $fields[] = 'h.property_type';
+        return $query->select($fields);
     }
 
     public function home(Request $request): JsonResponse
@@ -54,7 +57,7 @@ class DiscoveryController extends Controller
             $query->where(function (Builder $builder) use ($keyword): void { $builder->where('h.name', 'ilike', '%'.$keyword.'%')->orWhere('h.city', 'ilike', '%'.$keyword.'%'); });
         }
         if ($request->filled('destination')) $query->where('h.city', $request->input('destination'));
-        if ($request->filled('property_type')) $query->where('h.property_type', $request->input('property_type'));
+        if ($request->filled('property_type') && Schema::hasColumn('hotels', 'property_type')) $query->where('h.property_type', $request->input('property_type'));
         if ($request->filled('star_classification')) $query->where('h.star_classification', (int) $request->input('star_classification'));
         if ($request->filled('category')) {
             $query->whereExists(function ($subquery) use ($request): void {
@@ -72,7 +75,9 @@ class DiscoveryController extends Controller
 
     public function hotel(string $slug): JsonResponse
     {
-        $hotel = $this->visibleHotels()->select(['h.id', 'h.slug', 'h.name', 'h.short_description', 'h.description', 'h.address', 'h.city', 'h.country_code', 'h.star_classification', 'h.property_type', 'h.cover_image_id', 'h.timezone', 'h.currency'])->where('h.slug', $slug)->first();
+        $fields = ['h.id', 'h.slug', 'h.name', 'h.short_description', 'h.description', 'h.address', 'h.city', 'h.country_code', 'h.star_classification', 'h.cover_image_id', 'h.timezone', 'h.currency'];
+        if (Schema::hasColumn('hotels', 'property_type')) $fields[] = 'h.property_type';
+        $hotel = $this->visibleHotels()->select($fields)->where('h.slug', $slug)->first();
         abort_if(! $hotel, 404, 'Hotel not found.');
         return $this->response('Hotel loaded', ['hotel' => $hotel]);
     }
@@ -87,7 +92,7 @@ class DiscoveryController extends Controller
 
     public function propertyTypes(): JsonResponse
     {
-        $types = $this->visibleHotels()->whereNotNull('h.property_type')->where('h.property_type', '<>', '')->distinct()->orderBy('h.property_type')->pluck('h.property_type')->values();
+        $types = Schema::hasColumn('hotels', 'property_type') ? $this->visibleHotels()->whereNotNull('h.property_type')->where('h.property_type', '<>', '')->distinct()->orderBy('h.property_type')->pluck('h.property_type')->values() : collect();
         return $this->response('Property types loaded', $types);
     }
 

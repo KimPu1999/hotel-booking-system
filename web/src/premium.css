@@ -355,6 +355,12 @@ footer {
 .dark .footer-bottom { border-color: #ffffff18; }
 
 .listing-shell { display: grid; gap: 1.25rem; }
+.autocomplete { position: relative; }
+.autocomplete input { width: 100%; }
+.autocomplete-list { position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; right: 0; display: grid; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 10px 30px #0002; }
+.autocomplete-list button { display: grid; gap: 2px; text-align: left; padding: 8px; border: 0; background: transparent; color: inherit; border-radius: 6px; }
+.autocomplete-list button:hover, .autocomplete-list button:focus-visible { background: var(--surface-muted); }
+.autocomplete-list small { color: var(--muted); }
 .listing-controls { display: grid; grid-template-columns: 2fr repeat(3, 1fr) auto; gap: .65rem; align-items: end; padding: 1rem; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); }
 .listing-controls input, .listing-controls select { min-width: 0; }
 .listing-summary { color: var(--muted); font-size: .9rem; }
