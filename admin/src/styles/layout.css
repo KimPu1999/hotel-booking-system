@@ -1,0 +1,153 @@
+/* Admin shell: the viewport is fixed while each work area owns its scroll. */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  flex: 0 0 260px;
+  width: 260px;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  top: auto;
+}
+
+.sidebar .brand {
+  flex: 0 0 auto;
+}
+
+.sidebar nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lx-gold-2) transparent;
+}
+
+.sidebar nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar nav::-webkit-scrollbar-thumb {
+  background: var(--lx-gold-2);
+  border-radius: 999px;
+}
+
+.sidebar nav a {
+  flex: 0 0 auto;
+}
+
+.sidebar-note {
+  flex: 0 0 auto;
+  margin-top: 14px;
+}
+
+.main {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.main > header {
+  flex: 0 0 88px;
+  position: relative;
+  z-index: 8;
+}
+
+.main > .content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lx-gold-2) transparent;
+}
+
+.main > .content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.main > .content::-webkit-scrollbar-thumb {
+  background: var(--lx-gold-2);
+  border-radius: 999px;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.drawer-backdrop {
+  z-index: 9;
+}
+
+@media (min-width: 1440px) {
+  .sidebar {
+    flex-basis: 270px;
+    width: 270px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sidebar,
+  .sidebar:not(.open) {
+    flex: 0 0 auto;
+    width: min(280px, 85vw);
+    min-width: min(280px, 85vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 10;
+    transform: translateX(-105%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main {
+    width: 100%;
+  }
+
+  .main > header {
+    flex-basis: 72px;
+    position: sticky;
+    top: 0;
+    background: var(--lx-bg);
+  }
+}
+
+@media (max-width: 700px) {
+  .main > header {
+    flex-basis: 72px;
+  }
+
+  .main > .content {
+    padding: 22px 16px;
+  }
+}

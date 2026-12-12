@@ -9,6 +9,7 @@ import {MfaSetupPage,MfaVerifyPage} from './features/auth/SecurityPages';
 import {HotelsPage,OrganizationsPage} from './features/management/PlatformCrudPages';
 import {ReservationsPage} from './features/management/ReservationsPage';
 import './styles.css';
+import './styles/layout.css';
 
 type Icon=typeof LayoutDashboard;
 type Item=[label:string,path:string,icon:Icon,permission:string];
