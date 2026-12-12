@@ -1,0 +1,51 @@
+:root {
+  --lx-color-primary: #b88139;
+  --lx-color-primary-hover: #996b31;
+  --lx-color-soft-gold: #d4af73;
+  --lx-color-cream: #fbf5ec;
+  --lx-color-brown: #493322;
+  --lx-color-dark: #141414;
+  --lx-color-dark-surface: #1f1f1f;
+  --lx-color-white: #ffffff;
+  --lx-color-muted: #80766d;
+  --lx-color-border: #e8e0d5;
+  --lx-color-focus: #5b3a1f;
+  --lx-color-success: #287a52;
+  --lx-color-warning: #9a691d;
+  --lx-color-error: #a33c32;
+  --lx-space-1: 4px;
+  --lx-space-2: 8px;
+  --lx-space-3: 12px;
+  --lx-space-4: 16px;
+  --lx-space-5: 20px;
+  --lx-space-6: 24px;
+  --lx-space-8: 32px;
+  --lx-space-10: 40px;
+  --lx-space-12: 48px;
+  --lx-space-16: 64px;
+  --lx-space-20: 80px;
+  --lx-space-24: 96px;
+  --lx-radius-sm: 6px;
+  --lx-radius-md: 8px;
+  --lx-radius-lg: 12px;
+  --lx-radius-xl: 16px;
+  --lx-radius-full: 9999px;
+  --lx-shadow-sm: 0 4px 16px #49332212;
+  --lx-shadow-md: 0 12px 32px #49332218;
+  --lx-shadow-lg: 0 24px 56px #49332222;
+  --lx-font-display: 'Playfair Display', Georgia, serif;
+  --lx-font-body: 'Inter', 'DM Sans', system-ui, sans-serif;
+}
+
+.theme-dark,
+.site.dark {
+  --lx-color-cream: #141414;
+  --lx-color-brown: #f7efe5;
+  --lx-color-muted: #c5b9ad;
+  --lx-color-border: #ffffff24;
+  --lx-color-focus: #e4bd80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
