@@ -1,0 +1,8 @@
+{
+  "phase": 4,
+  "status": "no-go",
+  "implemented": ["manager-access", "manager-context", "manager-dashboard", "room-status-read", "inventory-calendar-read", "reservation-read", "maintenance-read", "manager-navigation"],
+  "verified": ["php-lint", "composer-validate", "manager-route-registration", "admin-typecheck", "admin-eslint", "admin-vitest", "admin-build", "backend-bootstrap-phpunit"],
+  "blocked": ["postgresql", "redis", "authenticated-manager-tests", "concurrency-tests", "browser-evidence", "stay-folio-housekeeping-cashier-night-audit"],
+  "reason": "Required infrastructure and several canonical operational tables/services are unavailable in the inspected repository/runtime."
+}

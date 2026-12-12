@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\CommunicationController;
 use App\Http\Controllers\Api\V1\AdminController;
 use App\Http\Controllers\Api\V1\PlatformController;
 use App\Http\Controllers\Api\V1\OwnerController;
+use App\Http\Controllers\Api\V1\ManagerController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -101,6 +102,21 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/subscription', [OwnerController::class, 'subscription'])->middleware('admin.permission:subscription.view');
         Route::get('/audit-logs', [OwnerController::class, 'auditLogs'])->middleware('admin.permission:organization.audit_logs.view');
         Route::get('/settings', [OwnerController::class, 'settings'])->middleware('admin.permission:organization.view');
+    });
+    Route::prefix('admin/manager')->middleware(['web', 'auth', 'manager.access'])->group(function (): void {
+        Route::get('/context', [ManagerController::class, 'context']);
+        Route::get('/dashboard', [ManagerController::class, 'dashboard'])->middleware('admin.permission:hotel.dashboard.view');
+        Route::get('/operations', [ManagerController::class, 'dashboard'])->middleware('admin.permission:hotel.operations.view');
+        Route::get('/rooms', [ManagerController::class, 'rooms'])->middleware('admin.permission:rooms.view');
+        Route::get('/room-status', [ManagerController::class, 'roomStatus'])->middleware('admin.permission:rooms.status.view');
+        Route::get('/inventory/calendar', [ManagerController::class, 'inventory'])->middleware('admin.permission:inventory.view');
+        Route::get('/reservations', [ManagerController::class, 'reservations'])->middleware('admin.permission:reservations.view');
+        Route::get('/calendar', [ManagerController::class, 'reservations'])->middleware('admin.permission:reservations.view');
+        Route::get('/front-desk', [ManagerController::class, 'dashboard'])->middleware('admin.permission:front_desk.view');
+        Route::get('/arrivals', [ManagerController::class, 'reservations'])->middleware('admin.permission:front_desk.view');
+        Route::get('/departures', [ManagerController::class, 'reservations'])->middleware('admin.permission:front_desk.view');
+        Route::get('/maintenance', [ManagerController::class, 'maintenance'])->middleware('admin.permission:maintenance.view');
+        Route::get('/audit-logs', [ManagerController::class, 'auditLogs'])->middleware('admin.permission:hotel.audit_logs.view');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });
