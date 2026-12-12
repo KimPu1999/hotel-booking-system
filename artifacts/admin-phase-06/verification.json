@@ -1,0 +1,8 @@
+{
+  "phase": 6,
+  "status": "no-go",
+  "implemented": ["department-access", "housekeeping-dashboard", "housekeeping-task-foundation", "task-state-transitions", "room-inspections-foundation", "maintenance-dashboard", "maintenance-request-list-and-create", "operations-navigation"],
+  "verified": ["php-lint", "composer-validate", "housekeeping-routes", "maintenance-routes", "backend-bootstrap-phpunit", "admin-typecheck", "admin-eslint", "admin-vitest", "admin-build"],
+  "blocked": ["postgresql", "redis", "authenticated-department-tests", "concurrency-tests", "browser-evidence", "mobile-event-integration", "employee-shifts", "supplies-laundry-lost-found"],
+  "reason": "Required infrastructure and several canonical operations tables/services are unavailable in the inspected repository/runtime."
+}

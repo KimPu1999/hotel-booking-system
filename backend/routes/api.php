@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\PlatformController;
 use App\Http\Controllers\Api\V1\OwnerController;
 use App\Http\Controllers\Api\V1\ManagerController;
 use App\Http\Controllers\Api\V1\FrontDeskController;
+use App\Http\Controllers\Api\V1\OperationsController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -130,6 +131,22 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/room-status', [FrontDeskController::class, 'roomStatus'])->middleware('admin.permission:rooms.status.view');
         Route::get('/guests', [FrontDeskController::class, 'guests'])->middleware('admin.permission:guests.view');
         Route::get('/audit-logs', [FrontDeskController::class, 'auditLogs'])->middleware('admin.permission:hotel.audit_logs.view');
+    });
+    Route::prefix('admin/housekeeping')->middleware(['web', 'auth', 'department.access:housekeeping'])->group(function (): void {
+        Route::get('/context', [OperationsController::class, 'context']);
+        Route::get('/dashboard', [OperationsController::class, 'housekeepingDashboard'])->middleware('admin.permission:housekeeping.dashboard.view');
+        Route::get('/operations', [OperationsController::class, 'housekeepingDashboard'])->middleware('admin.permission:housekeeping.dashboard.view');
+        Route::get('/tasks', [OperationsController::class, 'tasks'])->middleware('admin.permission:housekeeping.tasks.view');
+        Route::post('/tasks', [OperationsController::class, 'createTask'])->middleware('admin.permission:housekeeping.tasks.create');
+        Route::post('/tasks/{id}/transition', [OperationsController::class, 'transitionTask'])->middleware('admin.permission:housekeeping.tasks.start');
+        Route::get('/inspections', [OperationsController::class, 'inspections'])->middleware('admin.permission:housekeeping.inspections.view');
+    });
+    Route::prefix('admin/maintenance')->middleware(['web', 'auth', 'department.access:maintenance'])->group(function (): void {
+        Route::get('/context', [OperationsController::class, 'context']);
+        Route::get('/dashboard', [OperationsController::class, 'maintenanceDashboard'])->middleware('admin.permission:maintenance.dashboard.view');
+        Route::get('/operations', [OperationsController::class, 'maintenanceDashboard'])->middleware('admin.permission:maintenance.dashboard.view');
+        Route::get('/requests', [OperationsController::class, 'maintenance'])->middleware('admin.permission:maintenance.requests.view');
+        Route::post('/requests', [OperationsController::class, 'createMaintenance'])->middleware('admin.permission:maintenance.requests.create');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });
