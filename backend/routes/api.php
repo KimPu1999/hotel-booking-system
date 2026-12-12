@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\CustomerExperienceController;
 use App\Http\Controllers\Api\V1\MarketingController;
 use App\Http\Controllers\Api\V1\CommunicationController;
 use App\Http\Controllers\Api\V1\AdminController;
+use App\Http\Controllers\Api\V1\PlatformController;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', fn () => response()->json(['success' => true, 'message' => 'Service healthy', 'data' => ['status' => 'ok'], 'meta' => []]));
     Route::get('/ready', fn () => response()->json(['success' => true, 'message' => 'Service ready', 'data' => ['status' => 'ready'], 'meta' => []]));
@@ -68,6 +69,21 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/invitations', [AdminController::class, 'invitations'])->middleware('admin.permission:users.invite');
         Route::post('/invitations', [AdminController::class, 'createInvitation'])->middleware('admin.permission:users.invite');
         Route::post('/invitations/{id}/revoke', [AdminController::class, 'revokeInvitation'])->middleware('admin.permission:users.invite');
+    });
+    Route::prefix('admin/platform')->middleware(['web', 'auth', 'platform.access'])->group(function (): void {
+        Route::get('/dashboard', [PlatformController::class, 'dashboard'])->middleware('admin.permission:platform.dashboard.view');
+        Route::get('/organizations', [PlatformController::class, 'organizations'])->middleware('admin.permission:platform.organizations.view');
+        Route::post('/organizations', [PlatformController::class, 'createOrganization'])->middleware('admin.permission:platform.organizations.create');
+        Route::get('/organizations/{id}', [PlatformController::class, 'organization'])->middleware('admin.permission:platform.organizations.view');
+        Route::post('/organizations/{id}/status/{status}', [PlatformController::class, 'organizationStatus'])->middleware('admin.permission:platform.organizations.update');
+        Route::get('/hotels', [PlatformController::class, 'hotels'])->middleware('admin.permission:platform.hotels.view');
+        Route::post('/hotels/{id}/{action}', [PlatformController::class, 'hotelApproval'])->middleware('admin.permission:platform.hotels.review');
+        Route::get('/administrators', [PlatformController::class, 'administrators'])->middleware('admin.permission:platform.administrators.view');
+        Route::get('/customers', [PlatformController::class, 'customers'])->middleware('admin.permission:platform.customers.view');
+        Route::get('/reservations', [PlatformController::class, 'reservations'])->middleware('admin.permission:platform.reservations.monitor');
+        Route::get('/subscription-plans', [PlatformController::class, 'subscriptionPlans'])->middleware('admin.permission:platform.subscriptions.view');
+        Route::post('/subscription-plans', [PlatformController::class, 'createSubscriptionPlan'])->middleware('admin.permission:platform.subscriptions.manage');
+        Route::get('/system/overview', [PlatformController::class, 'systemOverview'])->middleware('admin.permission:platform.system.view');
     });
     Route::post('/admin/invitations/accept', [AdminController::class, 'acceptInvitation'])->middleware('web');
 });
