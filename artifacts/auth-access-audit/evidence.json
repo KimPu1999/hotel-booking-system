@@ -1,0 +1,13 @@
+{
+  "verified_at": "2026-12-12",
+  "public_web": "TYPECHECK_TEST_BUILD_PASS",
+  "admin_web": "TYPECHECK_LINT_TEST_BUILD_PASS",
+  "backend_migrations": "PASS_01_TO_23",
+  "health": "HTTP_200",
+  "csrf": "HTTP_204",
+  "customer_browser_e2e": "UNVERIFIED",
+  "admin_mfa_browser_e2e": "UNVERIFIED",
+  "flutter": "BLOCKED_SDK_UNAVAILABLE",
+  "redis": "BLOCKED_CONNECTION_REFUSED",
+  "destructive_commands": []
+}

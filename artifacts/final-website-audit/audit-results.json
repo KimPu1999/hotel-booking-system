@@ -1,0 +1,15 @@
+{
+  "verified_at":"2026-12-12",
+  "backend":"GO_WITH_CAVEATS",
+  "postgresql":"GO_MIGRATIONS_01_TO_23",
+  "redis":"BLOCKED_CONNECTION_REFUSED",
+  "customer_auth":"IMPLEMENTED_UNVERIFIED_BROWSER",
+  "admin_auth_mfa":"IMPLEMENTED_UNVERIFIED_BROWSER",
+  "customer_website":"NO_GO_FULL_FEATURE_ACCEPTANCE",
+  "admin_website":"NO_GO_FULL_FEATURE_ACCEPTANCE",
+  "frontend_builds":"PASS",
+  "phpunit":"PASS_3_TESTS_13_ASSERTIONS",
+  "browser":"BLOCKED_TOOLING",
+  "production":"NO_GO",
+  "destructive_commands":[]
+}

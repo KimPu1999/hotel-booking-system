@@ -1,0 +1,7 @@
+[
+  {"phase":"Main 01-25","area":"bootstrap/database/auth","status":"IMPLEMENTED_UNVERIFIED","evidence":"migrations, auth/API/static tests"},
+  {"phase":"Admin 01-05","area":"admin auth/MFA/navigation","status":"IMPLEMENTED_UNVERIFIED","evidence":"admin build, routes, source audit"},
+  {"phase":"Main 07-09","area":"search/booking/payment","status":"PARTIAL","evidence":"backend foundations; full browser E2E unavailable"},
+  {"phase":"Admin 06-12","area":"HR/finance/marketing/system","status":"PARTIAL","evidence":"protected API foundations; module shells remain"},
+  {"phase":"All","area":"browser/responsive/Flutter","status":"BLOCKED","evidence":"tooling/runtime unavailable"}
+]

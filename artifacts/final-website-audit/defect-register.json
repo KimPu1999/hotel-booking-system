@@ -1,0 +1,7 @@
+[
+  {"id":"P0-REDIS-001","website":"backend","module":"infrastructure","severity":"P0","status":"BLOCKED","root_cause":"Redis refuses local connections","evidence":"luxora:env-check"},
+  {"id":"P0-BROWSER-001","website":"both","module":"authentication","severity":"P0","status":"UNVERIFIED","root_cause":"Browser automation unavailable","evidence":"HTTP health/CSRF only"},
+  {"id":"P1-BUSINESS-001","website":"both","module":"booking-and-crud","severity":"P1","status":"PARTIAL","root_cause":"Full workflows are not implemented or browser-tested","evidence":"placeholder/foundation audit"},
+  {"id":"P1-MOBILE-001","website":"mobile","module":"Flutter","severity":"P1","status":"BLOCKED","root_cause":"Flutter SDK unavailable","evidence":"toolchain check"},
+  {"id":"P2-PHP-001","website":"backend","module":"compatibility","severity":"P2","status":"OPEN","root_cause":"Laravel 11.44.7 vendor MySQL deprecation on PHP 8.5","evidence":"server log"}
+]
