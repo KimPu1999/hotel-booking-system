@@ -513,3 +513,10 @@ textarea { min-height:7rem; resize:vertical; }
   .footer-columns { grid-template-columns: repeat(2, 1fr); }
   .footer-bottom { display: grid; }
 }
+
+/* Phase 14 accessibility and overflow safeguards */
+html { overflow-x: hidden; }
+body { overflow-x: hidden; }
+button, a, input, select, textarea { min-height: 40px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--lx-gold); outline-offset: 2px; }
+@media (max-width: 360px) { .header-actions .text-link { max-width: 70px; } .page h1 { font-size: 42px; } .section { padding-inline: 16px; } }
