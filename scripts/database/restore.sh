@@ -14,6 +14,10 @@ case "$RESTORE_DATABASE" in
 esac
 [[ -f "$BACKUP_FILE" ]] || { echo 'Backup file not found.' >&2; exit 1; }
 [[ -f "$BACKUP_FILE.sha256" ]] || { echo 'Checksum file not found.' >&2; exit 1; }
-sha256sum --check "$BACKUP_FILE.sha256"
+if command -v sha256sum >/dev/null 2>&1; then
+  sha256sum --check "$BACKUP_FILE.sha256"
+else
+  shasum -a 256 --check "$BACKUP_FILE.sha256"
+fi
 pg_restore --exit-on-error --no-owner --no-privileges --dbname="$RESTORE_DATABASE" "$BACKUP_FILE"
 printf 'Restore completed into isolated target: %s\n' "$RESTORE_DATABASE"

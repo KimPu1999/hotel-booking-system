@@ -16,7 +16,11 @@ archive="$BACKUP_DIR/luxora_${timestamp}.dump"
 metadata="$archive.metadata"
 
 pg_dump --format=custom --file="$archive" --no-password "$PGDATABASE"
-sha256sum "$archive" > "$archive.sha256"
+if command -v sha256sum >/dev/null 2>&1; then
+  sha256sum "$archive" > "$archive.sha256"
+else
+  shasum -a 256 "$archive" > "$archive.sha256"
+fi
 {
   printf 'created_at_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   printf 'database=%s\n' "$PGDATABASE"

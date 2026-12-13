@@ -1,0 +1,6 @@
+created_at_utc=2026-12-13T02:37:09Z
+database=luxora
+host=127.0.0.1
+port=5433
+format=custom
+archive=/Users/kimpu/Desktop/hotel-booking-system/artifacts/environment-recovery/backups/luxora_20261213_023708.dump

@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-13",
+  "environment": "macOS 12.7.6 x86_64 on the user's local project path, with sandbox network restrictions",
+  "postgresql": {"status": "PASS", "host": "127.0.0.1", "port": 5433, "server_version": "18.7", "database": "luxora", "migrations": "23 ran"},
+  "laravel_api": {"status": "PASS", "health_http": 200, "csrf_http": 204, "port": 8000},
+  "admin_vite": {"status": "PASS", "http": 200, "port": 5173},
+  "customer_vite": {"status": "PASS", "http": 200, "port": 3000},
+  "redis": {"status": "BLOCKED", "reason": "redis executable/service unavailable; Homebrew install could not complete because API download stalled"},
+  "flutter": {"status": "BLOCKED", "reason": "Flutter SDK command unavailable"},
+  "docker": {"status": "BLOCKED", "reason": "Docker executable unavailable"},
+  "backup": {"status": "PASS", "format": "PostgreSQL custom", "client": "Postgres.app 18.7", "location": "artifacts/environment-recovery/backups/luxora_20261213_023708.dump", "checksum": "verified"},
+  "restore": {"status": "NOT_TESTED", "reason": "No empty isolated restore database was created; existing luxora_test was preserved"},
+  "credentials": "not recorded"
+}
